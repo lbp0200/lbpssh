@@ -1,3 +1,5 @@
+- chore(deps): 升级 kterm/package_info_plus/url_launcher/uuid 等依赖 (6130330)
+- docs: update CHANGELOG (6a0aa72)
 - test: 集成测试质量改进与 file_item 覆盖率补全 (aa7c56f)
 - refactor: 提取纯数据类型到 domain/models 并修复分层违规 (a6baf88)
 - docs: 整理项目指引文档（删除 CLAUDE.md/.atomcode.md，内容并入 AGENTS.md） (c83e7a1)
