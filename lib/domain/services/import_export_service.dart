@@ -8,8 +8,7 @@ import '../../core/constants/app_constants.dart';
 import '../../data/models/ssh_connection.dart';
 import '../../data/repositories/connection_repository.dart';
 
-/// 导入导出状态
-enum ImportExportStatus { idle, exporting, importing, success, error }
+export '../models/sync_config.dart' show ImportExportStatus;
 
 /// 导入导出服务
 ///

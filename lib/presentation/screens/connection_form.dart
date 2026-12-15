@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/ssh_connection.dart';
-import '../../domain/services/ssh_config_service.dart';
 import '../providers/connection_provider.dart';
+import '../providers/service_providers.dart';
 import '../../utils/private_key_validator.dart';
 import '../widgets/error_dialog.dart';
 import '../widgets/linear_styled_text_field.dart';
@@ -95,7 +95,7 @@ class _ConnectionFormScreenState extends ConsumerState<ConnectionFormScreen> {
   }
 
   void _loadSshConfigEntries() {
-    _sshConfigEntries = SshConfigService.readConfigFile();
+    _sshConfigEntries = ref.read(sshConfigEntriesProvider);
   }
 
   void _loadConnection(SshConnection connection) {

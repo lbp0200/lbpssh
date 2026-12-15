@@ -8,52 +8,9 @@ import '../../core/constants/app_constants.dart';
 import '../../data/models/ssh_connection.dart';
 import '../../data/repositories/connection_repository.dart';
 import '../../utils/sentry_service.dart';
+import '../models/sync_config.dart';
 
-// =============================================================================
-// SyncConfig
-// =============================================================================
-
-class SyncConfig {
-  final String? accessToken;
-  final String? gistId; // GitHub Gist ID，首次上传时自动创建
-  final String gistFilename; // Gist 中的文件名
-  final bool autoSync;
-  final int syncIntervalMinutes;
-
-  SyncConfig({
-    this.accessToken,
-    this.gistId,
-    this.gistFilename = AppConstants.defaultGistFilename,
-    this.autoSync = false,
-    this.syncIntervalMinutes = AppConstants.defaultSyncIntervalMinutes,
-  });
-
-  Map<String, dynamic> toJson() => {
-    'accessToken': accessToken,
-    'gistId': gistId,
-    'gistFilename': gistFilename,
-    'autoSync': autoSync,
-    'syncIntervalMinutes': syncIntervalMinutes,
-  };
-
-  /// 向后兼容旧的 repo 格式字段
-  factory SyncConfig.fromJson(Map<String, dynamic> json) => SyncConfig(
-    accessToken: json['accessToken'] as String?,
-    gistId: json['gistId'] as String?,
-    gistFilename:
-        (json['gistFilename'] as String?) ?? AppConstants.defaultGistFilename,
-    autoSync: (json['autoSync'] as bool?) ?? false,
-    syncIntervalMinutes:
-        (json['syncIntervalMinutes'] as int?) ??
-        AppConstants.defaultSyncIntervalMinutes,
-  );
-}
-
-// =============================================================================
-// SyncStatusEnum
-// =============================================================================
-
-enum SyncStatusEnum { idle, syncing, success, error }
+export '../models/sync_config.dart' show SyncConfig, SyncStatusEnum;
 
 // =============================================================================
 // SyncService

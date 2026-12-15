@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
-import '../../domain/services/sync_service.dart'
-    show SyncStatusEnum, SyncConfig;
+import '../../domain/models/sync_config.dart' show SyncStatusEnum, SyncConfig;
 import '../providers/sync_provider.dart';
 import '../widgets/error_dialog.dart';
 
