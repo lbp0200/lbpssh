@@ -55,5 +55,63 @@ void main() {
         expect(item.permissions, 'rwxr-xr-x');
       },
     );
+
+    test(
+      'Given an item, When copyWith changes name, Then other fields are preserved',
+      () {
+        final item = FileItem(
+          name: 'old.txt',
+          path: '/home/user/old.txt',
+          isDirectory: false,
+          size: 100,
+          permissions: 'rw-r--r--',
+        );
+
+        final copy = item.copyWith(name: 'new.txt');
+
+        expect(copy.name, 'new.txt');
+        expect(copy.path, '/home/user/old.txt');
+        expect(copy.isDirectory, isFalse);
+        expect(copy.size, 100);
+        expect(copy.permissions, 'rw-r--r--');
+        expect(item, isNot(copy));
+      },
+    );
+
+    test(
+      'Given two items with same fields, When comparing with ==, Then they are equal',
+      () {
+        final now = DateTime(2025, 7, 11, 10, 30);
+        final a = FileItem(
+          name: 'same.txt',
+          path: '/tmp/same.txt',
+          isDirectory: false,
+          size: 42,
+          modified: now,
+          permissions: 'rw-r--r--',
+        );
+        final b = FileItem(
+          name: 'same.txt',
+          path: '/tmp/same.txt',
+          isDirectory: false,
+          size: 42,
+          modified: now,
+          permissions: 'rw-r--r--',
+        );
+
+        expect(a, equals(b));
+        expect(a.hashCode, equals(b.hashCode));
+      },
+    );
+
+    test(
+      'Given two items with different fields, When comparing with ==, Then they are not equal',
+      () {
+        final a = FileItem(name: 'a.txt', path: '/a.txt', isDirectory: false);
+        final b = FileItem(name: 'b.txt', path: '/b.txt', isDirectory: false);
+
+        expect(a, isNot(equals(b)));
+      },
+    );
   });
 }

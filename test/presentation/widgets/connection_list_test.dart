@@ -38,15 +38,13 @@ void main() {
       connections: connections,
     );
 
-    return MaterialApp(
-      home: Scaffold(
-        body: ProviderScope(
-          overrides: [
-            connectionProvider.overrideWith(
-              () => _MockConnectionNotifier(state),
-            ),
-          ],
-          child: ConnectionList(
+    return ProviderScope(
+      overrides: [
+        connectionProvider.overrideWith(() => _MockConnectionNotifier(state)),
+      ],
+      child: MaterialApp(
+        home: Scaffold(
+          body: ConnectionList(
             isCompact: isCompact,
             onConnectionTap: onConnectionTap ?? (_) {},
             onSftpTap: onSftpTap ?? (_) {},

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 import 'package:dartssh2/dartssh2.dart';
 
@@ -8,16 +7,14 @@ bool get shouldRunSSHIntegrationTests {
   return Platform.environment['ENABLE_SSH_INTEGRATION_TESTS'] == '1';
 }
 
-/// Get SSH test target from environment or default
+/// Get SSH test target from environment or default to localhost
 String get sshTestHost {
-  return Platform.environment['SSH_TEST_HOST'] ?? '192.168.1.250';
+  return Platform.environment['SSH_TEST_HOST'] ?? 'localhost';
 }
 
-/// Throws a skip exception for test frameworks
-void skipSSHIntegrationTest() {
-  if (!shouldRunSSHIntegrationTests) {
-    throw 'SKIP: Set ENABLE_SSH_INTEGRATION_TESTS=1 to run SSH integration tests';
-  }
+/// Get SSH test username from environment or default to 'test'
+String get sshTestUser {
+  return Platform.environment['SSH_TEST_USER'] ?? 'test';
 }
 
 Future<List<SSHKeyPair>> loadTestIdentities() async {
@@ -25,7 +22,7 @@ Future<List<SSHKeyPair>> loadTestIdentities() async {
   final home =
       Platform.environment['HOME'] ??
       Platform.environment['USERPROFILE'] ??
-      '/Users/lbp';
+      '/tmp';
 
   final keyPaths = [
     '$home/.ssh/id_rsa',
