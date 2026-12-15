@@ -1,3 +1,5 @@
+- ci: 升级 GitHub Actions 版本（checkout v7、upload-artifact v7、download-artifact v8） (fb659cc)
+- docs: update CHANGELOG (1145d9f)
 - chore(deps): 升级 kterm/package_info_plus/url_launcher/uuid 等依赖 (6130330)
 - docs: update CHANGELOG (6a0aa72)
 - test: 集成测试质量改进与 file_item 覆盖率补全 (aa7c56f)
