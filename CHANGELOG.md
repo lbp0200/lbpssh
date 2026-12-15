@@ -1,3 +1,7 @@
+- test: 集成测试质量改进与 file_item 覆盖率补全 (aa7c56f)
+- refactor: 提取纯数据类型到 domain/models 并修复分层违规 (a6baf88)
+- docs: 整理项目指引文档（删除 CLAUDE.md/.atomcode.md，内容并入 AGENTS.md） (c83e7a1)
+- docs: update CHANGELOG (b2b55b5)
 - chore: 补齐 ssh_service_test.dart 格式（修复 CI format 检查） (dcd65a4)
 - docs: update CHANGELOG (a8a68a4)
 - chore(deps): 升级 window_manager 0.5.1→0.5.2 (95ff6ed)
