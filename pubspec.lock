@@ -281,6 +281,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "7.0.1"
+  file_drop:
+    dependency: "direct main"
+    description:
+      name: file_drop
+      sha256: "7057ab8ebc58be43a15fcf94520b1d0526bf6dfde59c0fea79f2ea05933ace6c"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.0.2"
   file_picker:
     dependency: "direct main"
     description:
@@ -528,10 +536,10 @@ packages:
     dependency: "direct main"
     description:
       name: kterm
-      sha256: b089346e15c17a55170a5c4483537fefbe2cdf09c99146ebbf9b8059862835f5
+      sha256: cc60337b2dda2a13937162b4f0e5b04daa7c12956d3491e98c78f6db2b316681
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.6.0"
+    version: "1.6.1"
   leak_tracker:
     dependency: transitive
     description:
@@ -1293,10 +1301,10 @@ packages:
     dependency: transitive
     description:
       name: zmodem_lbp
-      sha256: fb5a1c93d448cd0896ec431a42b7ecdaa83df38578202ecf5fd0a1a466a9060d
+      sha256: "126229a31fc4ec100cf91e37490903047eed13386b4e14f36bfecdc8611329b2"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.0.10"
+    version: "0.0.11"
 sdks:
   dart: ">=3.12.0 <4.0.0"
   flutter: ">=3.44.0"

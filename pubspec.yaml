@@ -22,7 +22,7 @@ dependencies:
   dartssh2: ^4.1.0
 
   # 终端模拟器
-  kterm: ^1.5.8
+  kterm: ^1.6.1
   flutter_pty: ^0.4.0+2
 
   # 状态管理
@@ -68,6 +68,7 @@ dependencies:
 
   # TUI
   utopia_tui: ^2.0.0
+  file_drop: ^1.0.2
 
 dev_dependencies:
   flutter_test:
