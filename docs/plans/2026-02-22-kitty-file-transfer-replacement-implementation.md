@@ -1,5 +1,7 @@
 # Kitty 协议文件传输替换 SFTP 实现计划
 
+> **实施状态**：✅ 已完成 — 实现见 `kitty_file_transfer_service.dart` / `sftp_provider.dart` / `sftp_browser_screen.dart`。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development to implement this plan task-by-task.
 
 **目标：** 使用 Kitty 协议的 OSC 5113 文件传输完全替换现有的 dartssh2 SFTP 实现

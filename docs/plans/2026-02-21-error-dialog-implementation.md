@@ -1,5 +1,7 @@
 # Error Dialog Implementation Plan
 
+> **实施状态**：✅ 已完成 — 见 `error_dialog.dart` / `error_detail_dialog.dart`。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Create a reusable error dialog component that displays error details with stack trace, supports one-click copy, and guides users to report issues on GitHub.

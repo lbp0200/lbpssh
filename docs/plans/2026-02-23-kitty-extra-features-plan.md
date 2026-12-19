@@ -6,6 +6,8 @@
 
 ---
 
+> **复核（2026-12）**：这些服务**只有 `KittyFileTransferService` 被界面使用**（`sftp_browser_screen.dart` / `terminal_view.dart` / `sftp_provider.dart`）。其余 `kitty_*_service.dart` 类由单元测试覆盖但未实例化于 UI，不能算已发布功能。
+
 ## 已实现功能 ✅
 
 ### 1. File Transfer (OSC 5113) - 文件传输

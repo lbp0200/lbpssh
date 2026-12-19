@@ -60,7 +60,7 @@ Expected: `No issues found!`
 - `lib/domain/services/ssh_service.dart` — mock SSH stream/PTY
 
 **P1 — High Value:**
-- `lib/domain/services/sftp_service.dart`
+- `lib/domain/services/file_list_parser.dart` / `kitty_file_transfer_service.dart`（原计划中的 `sftp_service.dart` 从未存在）
 - `lib/domain/services/local_terminal_service.dart`
 - `lib/domain/services/kitty_file_transfer_service.dart`
 - `lib/domain/services/import_export_service.dart`

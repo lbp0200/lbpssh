@@ -18,12 +18,12 @@
 
 **Files:**
 - Modify: `lib/presentation/widgets/terminal_view.dart:245-320`
-- Test: `test/widgets/terminal_view_test.dart` (新建)
+- Test: `test/presentation/widgets/terminal_view_test.dart` (新建)
 
 - [ ] **Step 1: 创建性能测试文件**
 
 ```dart
-// test/widgets/terminal_view_performance_test.dart
+// test/presentation/widgets/terminal_view_performance_test.dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lbp_ssh/presentation/widgets/terminal_view.dart';
 
@@ -39,7 +39,7 @@ void main() {
 
 - [ ] **Step 2: 运行测试验证文件创建成功**
 
-Run: `flutter test test/widgets/terminal_view_performance_test.dart`
+Run: `flutter test test/presentation/widgets/terminal_view_performance_test.dart`
 Expected: PASS (empty test suite)
 
 - [ ] **Step 3: 添加 RepaintBoundary 优化**
@@ -82,13 +82,13 @@ Widget build(BuildContext context) {
 
 - [ ] **Step 4: 运行测试验证**
 
-Run: `flutter test test/widgets/terminal_view_performance_test.dart`
+Run: `flutter test test/presentation/widgets/terminal_view_performance_test.dart`
 Expected: PASS
 
 - [ ] **Step 5: 提交**
 
 ```bash
-git add lib/presentation/widgets/terminal_view.dart test/widgets/terminal_view_performance_test.dart
+git add lib/presentation/widgets/terminal_view.dart test/presentation/widgets/terminal_view_performance_test.dart
 git commit -m "perf(terminal): add RepaintBoundary for render optimization"
 ```
 
@@ -98,12 +98,12 @@ git commit -m "perf(terminal): add RepaintBoundary for render optimization"
 
 **Files:**
 - Modify: `lib/presentation/widgets/terminal_view.dart:119-125`
-- Test: `test/widgets/terminal_view_config_test.dart` (新建)
+- Test: `test/presentation/widgets/terminal_view_config_test.dart` (新建)
 
 - [ ] **Step 1: 创建配置测试**
 
 ```dart
-// test/widgets/terminal_view_config_test.dart
+// test/presentation/widgets/terminal_view_config_test.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -133,7 +133,7 @@ void main() {
 
 - [ ] **Step 2: 运行测试**
 
-Run: `flutter test test/widgets/terminal_view_config_test.dart`
+Run: `flutter test test/presentation/widgets/terminal_view_config_test.dart`
 Expected: PASS
 
 - [ ] **Step 3: 将 parseColor 移至配置类**
@@ -176,13 +176,13 @@ theme: TerminalTheme(
 
 - [ ] **Step 5: 运行测试**
 
-Run: `flutter test test/widgets/terminal_view_config_test.dart`
+Run: `flutter test test/presentation/widgets/terminal_view_config_test.dart`
 Expected: PASS
 
 - [ ] **Step 6: 提交**
 
 ```bash
-git add lib/utils/color_utils.dart lib/presentation/widgets/terminal_view.dart test/widgets/
+git add lib/utils/color_utils.dart lib/presentation/widgets/terminal_view.dart test/presentation/widgets/
 git commit -m "perf(terminal): add color caching for config parsing"
 ```
 
@@ -427,7 +427,7 @@ git commit -m "feat(riverpod): add Riverpod-based AppConfigProvider example"
 
 **Files:**
 - Create: `lib/presentation/widgets/split_terminal_view.dart`
-- Test: `test/widgets/split_terminal_view_test.dart`
+- Test: `test/presentation/widgets/split_terminal_view_test.dart`
 
 - [ ] **Step 1: 创建分屏组件]
 
@@ -535,13 +535,13 @@ void main() {
 
 - [ ] **Step 3: 运行测试]
 
-Run: `flutter test test/widgets/split_terminal_view_test.dart`
+Run: `flutter test test/presentation/widgets/split_terminal_view_test.dart`
 Expected: PASS
 
 - [ ] **Step 4: 提交]
 
 ```bash
-git add lib/presentation/widgets/split_terminal_view.dart test/widgets/split_terminal_view_test.dart
+git add lib/presentation/widgets/split_terminal_view.dart test/presentation/widgets/split_terminal_view_test.dart
 git commit -m "feat(terminal): add split terminal view"
 ```
 
@@ -551,7 +551,7 @@ git commit -m "feat(terminal): add split terminal view"
 
 **Files:**
 - Modify: `lib/presentation/widgets/terminal_view.dart`
-- Test: `test/widgets/terminal_search_test.dart` (新建)
+- Test: `test/presentation/widgets/terminal_search_test.dart` (新建)
 
 - [ ] **Step 1: 分析当前搜索实现**
 
@@ -560,7 +560,7 @@ Read: `lib/presentation/widgets/terminal_view.dart:265` (showSearchBar: true)
 - [ ] **Step 2: 添加自定义搜索高亮测试]
 
 ```dart
-// test/widgets/terminal_search_test.dart
+// test/presentation/widgets/terminal_search_test.dart
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -575,7 +575,7 @@ void main() {
 - [ ] **Step 3: 提交]
 
 ```bash
-git add test/widgets/terminal_search_test.dart
+git add test/presentation/widgets/terminal_search_test.dart
 git commit -m "test(terminal): add search highlight tests"
 ```
 

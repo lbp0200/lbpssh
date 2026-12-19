@@ -1,5 +1,7 @@
 # 可折叠侧边栏实现计划
 
+> **实施状态**：✅ 已完成 — 见 `collapsible_sidebar.dart`。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **目标：** 将左侧 280px 固定宽度的连接列表改为可折叠侧边栏，展开 280px，折叠 60px（图标模式），并添加搜索功能。

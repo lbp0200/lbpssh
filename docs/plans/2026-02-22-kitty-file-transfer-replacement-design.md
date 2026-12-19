@@ -1,5 +1,7 @@
 # Kitty 协议文件传输替换 SFTP 设计
 
+> **实施状态**：✅ 已完成（与本文有出入之处的实际情况）— 列表/新建目录/删除优先走 dartssh2 SFTP（`getSftpClient()`），不可用时回退 shell；上传/下载走 OSC 5113（`KittyFileTransferService.sendFile/downloadFile`）。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:writing-plans to create implementation plan
 
 **目标：** 使用 Kitty 协议的 OSC 5113 文件传输完全替换现有的 dartssh2 SFTP 实现

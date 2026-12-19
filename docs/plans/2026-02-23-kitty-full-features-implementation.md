@@ -1,5 +1,9 @@
 # Kitty 协议文件传输完整实现计划
 
+> **复核（2026-12）**：这些服务**只有 `KittyFileTransferService` 被界面使用**（`sftp_browser_screen.dart` / `terminal_view.dart` / `sftp_provider.dart`）。其余 `kitty_*_service.dart` 类由单元测试覆盖但未实例化于 UI，不能算已发布功能。
+
+> **实施状态**：✅ 已完成（服务层）— 注意：多数 `kitty_*_service.dart` 未接入 UI，仅 `KittyFileTransferService` 被界面使用。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** 实现完整的 Kitty 协议文件传输功能：文件列表浏览、文件下载、目录操作、协议检测

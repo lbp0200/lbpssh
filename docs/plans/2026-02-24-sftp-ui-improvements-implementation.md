@@ -1,5 +1,7 @@
 # SFTP UI 改进实现计划
 
+> **实施状态**：✅ 已完成 — 见 `main_screen.dart`、`sftp_provider.dart`、`file_list_parser.dart`。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** 改进 SFTP 功能用户体验：点击 SFTP 自动创建终端、使用用户主目录作为初始目录、MacOS 命令兼容性

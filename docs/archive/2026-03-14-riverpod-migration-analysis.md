@@ -1,5 +1,7 @@
 # Provider → Riverpod 迁移分析
 
+> **状态**：✅ 已完成（Provider → Riverpod 迁移已落地；本文为历史分析记录，文件路径为迁移前旧路径）
+
 ## 当前状态
 - Provider 文件数: 6
 - 总依赖点: 24 (使用 grep 统计)

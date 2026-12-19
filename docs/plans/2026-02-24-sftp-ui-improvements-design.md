@@ -1,5 +1,7 @@
 # SFTP 界面改进设计
 
+> **实施状态**：✅ 已完成 — 注意：`TerminalSession.osType` / `setOsType` 只定义未接入；SFTP 初始目录取自 `session.workingDirectory`（由 `pwd` 获取）；`main_screen.dart` 会先确保终端会话存在再打开 SFTP 页面。
+
 ## 概述
 
 改进 SFTP 功能的用户体验，解决三个问题：

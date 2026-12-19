@@ -1,5 +1,7 @@
 # TUI Mode for lbpSSH
 
+> **实施状态**：⚠️ 实验性 / 不可运行 — 实际落地为 `lib/tui/{tui_controller,tui_router,tui_state,key_parser,ssh_launcher,tui_config_path}.dart` + `lib/tui/screens/{connection_list_screen,connection_form_screen}.dart` + `bin/lbpssh_tui.dart`（无 `tui_app.dart` / `ssh_terminal_screen.dart` / SFTP / 设置页）。`dart run bin/lbpssh_tui.dart` 目前会失败：`ConnectionRepository` 依赖 Flutter（`path_provider` / `dart:ui`）。
+
 ## Overview
 
 Add a Text-based User Interface (TUI) mode to lbpSSH, sharing the same data layer and domain services as the existing Flutter GUI. Users can manage SSH connections and connect to remote servers entirely from the terminal.

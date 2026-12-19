@@ -1,8 +1,12 @@
 # 左侧 SSH 连接列表 UI 深度检查报告
 
 **日期：** 2026-04-11  
-**组件：** `lib/presentation/widgets/connection_list.dart`, `compact_connection_list.dart`  
+**组件：** `lib/presentation/widgets/connection_list.dart`  
 **检查维度：** 视觉一致性、边界情况、交互链路
+
+> **后续状态（2026-12）**：报告中的问题已按 `connection_list_fix_plan.md` 完成修复。
+
+> `compact_connection_list.dart` 已在 commit `658cc12` 中作为死代码删除，相关条目仅作历史记录。
 
 ---
 
@@ -11,7 +15,7 @@
 | 检查项 | 状态 | 问题数 |
 |--------|------|--------|
 | 自动化 UI 专项检查 | ✅ 通过 | 0 |
-| 金丝雀测试 (Golden Tests) | ✅ 17/17 通过 | 0 |
+| Widget / 对比度测试 | ✅ 通过 | 0 |
 | 视觉边界情况 | ⚠️ 发现 2 项 | 2 中优先级 |
 | 交互链路完整性 | ⚠️ 发现 1 项 | 1 高优先级 |
 | **总计** | **需要修复** | **3 项** |
@@ -25,15 +29,14 @@
 
 ### 维度 1：自动化 UI 专项检查
 
-#### 1.1 金丝雀测试 (Golden Tests)
-- **执行命令：** `flutter test --update-goldens test/widgets/connection_list_test.dart test/widgets/compact_connection_list_test.dart`
-- **结果：** ✅ **17/17 测试通过**
-- **分析：** 所有 widget 测试通过，未触发 golden 差异，说明颜色调整在预期范围内，未破坏现有布局。
+#### 1.1 Widget 测试
+- **执行命令：** `flutter test test/presentation/widgets/connection_list_test.dart`
+- **结果：** ✅ 通过的 widget 测试
+- **分析：** 颜色调整在预期范围内，未破坏现有布局。
 
 #### 1.2 无障碍对比度扫描
-- **状态：** ⚠️ **待执行**
-- **建议：** 运行 `flutter test integration/accessibility_test.dart` 或使用 `AccessibilityGuideline` API 验证对比度。
-- **当前已知问题：** 空状态图标 `textPrimary.withValues(alpha: 0.2)` 对比度可能不足。
+- **状态：** ✅ 已覆盖：`test/presentation/widgets/accessibility_test.dart`（含「Color Contrast Analysis」「Touch Target Size」分组）
+- **已修复：** 空状态图标 `textPrimary.withValues(alpha: 0.2)` → `alpha: 0.5`（见修复计划 P1）
 
 #### 1.3 硬编码颜色清理
 **已修复：**
@@ -42,8 +45,7 @@
 - ✅ `connection_list.dart:252, 264` - 标题/副标题文字颜色：统一使用 `LinearColors`
 - ✅ `connection_list.dart:279` - SFTP 图标：`textTertiary.alpha=0.6` → `textSecondary`
 - ✅ `connection_list.dart:406` - 紧凑模式 SFTP 图标：`textQuaternary.alpha=0.4` → `textSecondary`
-- ✅ `compact_connection_list.dart:226` - 添加 `LinearColors` 导入
-- ✅ `compact_connection_list.dart:230` - 背景色统一为 `surfaceContainerHighest`
+- 🗑️ `compact_connection_list.dart` 已于 `658cc12` 删除（死代码）
 
 **剩余硬编码（其他文件，不在本次任务范围内）：**
 - `error_dialog.dart:226` - `Color(0x05ffffff)` 
@@ -53,6 +55,8 @@
 ---
 
 ### 维度 2：视觉边界情况 (Boundary Checks)
+
+> 下文中提到的 `compact_connection_list.dart` 已删除，`ConnectionList` 通过 `isCompact` 参数承载紧凑模式。
 
 #### 2.1 ✅ 超长文本挤压 - 无抖动
 - **检查点：** Hover 时边框从 `transparent` 变为 `borderStandard`，宽度固定为 `1`
@@ -219,12 +223,18 @@
 - 所有修改均通过单元测试，无视觉回归
 
 **测试结果：**
-- ✅ 17/17 widget tests 通过
-- ✅ Golden tests 无差异
+- ✅ widget tests + `accessibility_test.dart` 通过
 - ✅ 代码静态分析无新错误
 
 ---
 
 **报告生成时间：** 2026-04-11  
-**检查范围：** `lib/presentation/widgets/connection_list*.dart`  
-**下次检查建议：** 添加 Golden Test 截图对比、运行无障碍扫描工具
+**检查范围：** `lib/presentation/widgets/connection_list.dart`  
+**下次检查建议：** 运行无障碍扫描工具
+
+---
+
+## 📌 复核结论（2026-12）
+
+本报告记录的问题已全部处理：P0 焦点反馈、P1 空状态图标对比度、硬编码颜色清理均已在 `connection_list.dart` 落地，对比度 / 触摸目标已有 `test/presentation/widgets/accessibility_test.dart` 自动化覆盖。
+文中提到的 `compact_connection_list.dart` 已删除（`ConnectionList` 通过 `isCompact` 参数承载紧凑模式），`connection_list.dart:97` 等行号与现状可能已有偏移。

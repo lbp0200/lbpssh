@@ -1,5 +1,7 @@
 # lbpSSH Linear Design System Redesign
 
+> **实施状态**：✅ 已完成 — 相关设计（`LinearColors`/`LinearSpacing`/`LinearRadius`/`LinearDuration`）全部在 `lib/core/theme/app_theme.dart`。
+
 ## Date: 2026-04-05
 
 ## 1. Concept & Vision

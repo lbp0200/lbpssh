@@ -1,5 +1,11 @@
 # Design System: Linear
 
+> **⚠️ 参考文档，非项目实现真相**：本文是 Linear 官网设计语言的外部拆解（含 Inter Variable 字体、
+
+> 营销页级 typography、Radix UI 等，本项目**并未**使用这些）。
+> 本项目实际的设计令牌源是 `lib/core/theme/app_theme.dart`（`LinearColors` / `LinearSpacing` / `LinearRadius` / `LinearDuration`），
+> 以及 `design-system/lbpssh/MASTER.md`（已对齐实际令牌）。写 UI 代码请以那两处为准。
+
 ## 1. Visual Theme & Atmosphere
 
 Linear's website is a masterclass in dark-mode-first product design — a near-black canvas (`#08090a`) where content emerges from darkness like starlight. The overall impression is one of extreme precision engineering: every element exists in a carefully calibrated hierarchy of luminance, from barely-visible borders (`rgba(255,255,255,0.05)`) to soft, luminous text (`#f7f8f8`). This is not a dark theme applied to a light design — it is darkness as the native medium, where information density is managed through subtle gradations of white opacity rather than color variation.

@@ -4,27 +4,37 @@ This document provides guidelines and commands for agentic coding agents working
 
 ## Project Overview
 
-lbpSSH is a cross-platform SSH terminal manager built with Flutter for Windows, Linux, and macOS. It manages SSH connections with multiple authentication methods, supports jump/bastion hosts, and syncs configurations to GitHub Gist/Repository or Gitee. Desktop only — no mobile platform support.
+lbpSSH is a cross-platform SSH terminal manager built with Flutter for Windows, Linux, and macOS. It manages SSH connections with multiple authentication methods, supports jump/bastion hosts and SOCKS5 proxies, and syncs configurations to GitHub Gist. Desktop only — no mobile platform support.
 
 **Key dependencies:**
-- **SSH**: dartssh2
+- **SSH**: dartssh2 (sessions, SFTP, port forwarding)
 - **Terminal**: kterm, flutter_pty
-- **State**: flutter_riverpod
+- **State**: flutter_riverpod (`NotifierProvider`, no codegen)
 - **Networking**: dio
-- **Encryption**: encrypt
+- **Encryption**: pointycastle (AES, local key file)
+- **Serialization**: json_annotation + build_runner
 
 ## Project Structure
 
 ```
 lib/
 ├── main.dart              # App entry point, DI setup via ProviderScope
-├── core/                  # Constants, theme configuration
+├── core/                  # Constants, theme (LinearColors / LinearSpacing)
 ├── data/                  # Models (JSON-serializable), repositories
-├── domain/                # Services, use cases
-├── presentation/          # Screens, widgets, Riverpod providers
-└── utils/                 # Utilities (encryption, etc.)
-test/                      # Test files
+├── domain/                # models (pure data types) + services (SSH, terminal, SFTP/Kitty, sync, import/export)
+├── l10n/                  # Hand-written AppLocalizations + ARB sources
+├── presentation/          # providers/ (Riverpod NotifierProvider), screens/, widgets/
+├── tui/                   # Experimental TUI screens (not runnable, see note below)
+└── utils/                 # Utilities (encryption, color, sizes, sentry, validators)
+bin/lbpssh_tui.dart        # Experimental TUI entry point (currently broken)
+test/                      # Unit / widget / golden / benchmark tests
+integration_test/          # Flutter integration tests
+docs/                      # Design plans, audits, debug notes
 ```
+
+> `lib/tui/` + `bin/lbpssh_tui.dart` are experimental: `dart run bin/lbpssh_tui.dart` fails
+> because `ConnectionRepository` pulls in Flutter (`path_provider` / `dart:ui`). Only the
+> list/form/ssh-launcher logic is unit-tested.
 
 ## Commands
 
@@ -34,8 +44,9 @@ test/                      # Test files
 | Analyze | `flutter analyze --no-fatal-infos` |
 | Format | `dart format .` |
 | Test (all) | `flutter test` |
-| Test (single) | `flutter test test/models/ssh_connection_test.dart` |
+| Test (single) | `flutter test test/data/models/ssh_connection_test.dart` |
 | Test (by name) | `flutter test --name="SshConnection"` |
+| SSH integration tests | `ENABLE_SSH_INTEGRATION_TESTS=1 SSH_TEST_HOST=localhost SSH_TEST_USER=test flutter test` |
 | Generate | `dart run build_runner build --delete-conflicting-outputs` |
 | Build | `flutter build macos --debug` (also `linux`, `windows`) |
 | Run | `flutter run -d macos` (also `linux`, `windows`) |
@@ -94,39 +105,52 @@ Models use `@JsonSerializable()` with `part '*.g.dart'` and include:
 
 ## State Management (Riverpod)
 
-State is managed with `flutter_riverpod` and `riverpod_annotation`:
-- Wrap widget tree with `ProviderScope` in `main.dart`
+State is managed with plain `flutter_riverpod` `Notifier` / `NotifierProvider` — **no** `riverpod_annotation` / `@riverpod` codegen:
+- Wrap widget tree with `ProviderScope` in `main.dart`; services are injected via `overrides` there
 - Use `ConsumerWidget` or `Consumer` to access providers
 - Use `ref.watch()` for reactive access, `ref.read()` for one-shot
-- Use `@riverpod` annotation for providers
-- Use `StateNotifierProvider` / `NotifierProvider` for complex state
+- Each feature has a `Notifier` subclass plus a `final xxxProvider = NotifierProvider<XxxNotifier, XxxState>(XxxNotifier.new)`
+- Services that need test substitution expose a factory `Provider` (e.g. `sshServiceFactoryProvider`, `localTerminalServiceFactoryProvider`)
 
 ## Testing Guidelines
 
-- Unit tests: `test/models/`, `test/utils/`, `test/repositories/`
-- Widget tests: `test/widgets/`
-- Naming: `*_test.dart`
-- Group tests by functionality with `group()`
-- Mock external dependencies
+- Unit tests: `test/data/models/`, `test/data/repositories/`, `test/domain/services/`, `test/core/`, `test/utils/`, `test/tui/`, `test/l10n/`
+- Widget tests: `test/presentation/widgets/`, `test/presentation/providers/`
+- Golden tests: `test/golden/` (macOS only) — Benchmarks: `test/benchmarks/` — A11y: `test/a11y/`
+- SSH round-trip tests live in `test/integration/` and are skipped unless `ENABLE_SSH_INTEGRATION_TESTS=1`
+- Naming: `*_test.dart`; group tests by functionality with `group()`
+- Mock external dependencies with `mocktail`
 
 ## Critical Rules
 
 1. **Never commit secrets** (passwords, tokens, keys) in code
-2. **Always run `flutter analyze`** before committing
+2. **Always run `flutter analyze`** before committing (zero issues expected)
 3. **Test on multiple platforms** before pushing
-4. **Follow Material Design** guidelines for UI
-5. **Use consistent code formatting** (`dart format .`)
-6. **Sensitive data** encrypted with user-provided master password
+4. **Follow the Linear design tokens** in `lib/core/theme/app_theme.dart` for UI
+5. **Use consistent code formatting** (`dart format .`); CI runs `dart format --set-exit-if-changed .`
+6. **Sensitive data** (`password`, `privateKeyContent`, `keyPassphrase`) is AES-encrypted on disk with a random 32-byte key stored next to the config as `encryption.key` — there is no user master password
 
 ## Development Notes
 
-- Flutter 3.10.7+ required
-- Configuration stored in local JSON file (`~/.config/lbpSSH/ssh_connections.json` on Linux)
+- Flutter **3.44.4** is used in CI; `pubspec.lock` pins `dart >=3.12.0`, `flutter >=3.44.0` (pubspec `sdk: ^3.10.7`)
+- Configuration is stored in the app support directory (`getApplicationSupportDirectory()/lbpSSH/`)
+  - `ssh_connections.json` (sensitive fields encrypted) + `encryption.key`
+  - macOS: `~/Library/Application Support/lbpSSH/`
+  - Linux: `~/.local/share/<application-id>/lbpSSH/`
+  - Windows: `%APPDATA%/<company>/<app>/lbpSSH/`
+- `~/.ssh/config` is read-only input for connections using the `sshConfig` auth type
+- `shared_preferences` holds app config (`app_config`) and sync config (`sync_settings`)
+
+## Dependencies
+
+- `dartssh2` 4.x drops legacy algorithms (SHA-1 kex, `ssh-rsa`, CBC) by default; direct connections retry once with `legacyFallbackAlgorithms` (`lib/domain/services/ssh_legacy_algorithms.dart`)
+- `dependency_overrides` pins the `file_picker` family to exact versions (see comments in `pubspec.yaml`) — do not remove
+- `intl` is held at `^0.20.2` (required by `flutter_localizations`); `test` is `any` because `flutter_test` pins `test_api`
 
 ## Release Process
 
 ```bash
-# 1. Update version in pubspec.yaml
+# 1. Update version in pubspec.yaml AND AppConstants.appVersion (lib/core/constants/app_constants.dart)
 # 2. Commit: git add pubspec.yaml && git commit -m "release: bump version to X.Y.Z"
 # 3. Tag: git tag vX.Y.Z
 # 4. Push: git push && git push origin vX.Y.Z

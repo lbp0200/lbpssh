@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-green.svg)](#)
-[![Flutter](https://img.shields.io/badge/Flutter-3.10.7+-blue.svg)](#)
+[![Flutter](https://img.shields.io/badge/Flutter-3.44.4+-blue.svg)](#)
 [![CI](https://github.com/lbp0200/lbpssh/actions/workflows/ci.yml/badge.svg)](https://github.com/lbp0200/lbpssh/actions/workflows/ci.yml)
 
 [English](README.md) | [中文](README.zh-CN.md)
@@ -18,12 +18,17 @@
 ## 功能特性
 
 - **SSH 连接管理** - 添加、编辑、删除 SSH 连接配置
-- **多种认证方式** - 密码、密钥、密钥+密码
-- **跳板机支持** - 通过跳板机连接到目标服务器
-- **终端模拟器** - 基于 kterm 的完整交互式终端体验
-- **多标签页** - 同时管理多个 SSH 连接
-- **配置同步** - 支持同步到 Gitee Gist 或 GitHub Gist
-- **加密存储** - 敏感信息本地加密存储
+- **多种认证方式** - 密码、私钥、私钥+密钥密码、`~/.ssh/config` 主机条目
+- **跳板机支持** - 通过跳板机连接到目标服务器（direct-tcpip 转发）
+- **SOCKS5 代理** - 支持带认证的 SOCKS5 代理
+- **终端模拟器** - 基于 kterm 的完整交互式终端（Kitty 键盘协议、内联图片、搜索栏）
+- **本地终端** - 基于 PTY 的本地 Shell 标签页，与 SSH 会话并列
+- **多标签页** - 同时打开多个远程/本地会话，底部状态栏显示状态、连接时长、重连
+- **SFTP 文件浏览器** - 浏览、上传、下载、新建文件夹、删除远程文件
+- **拖拽上传** - 把本地文件拖到终端即可上传
+- **导入导出** - 连接配置导出为本地 JSON 并支持导回（预览、覆盖或加前缀）
+- **配置同步** - 同步到私有 GitHub Gist
+- **加密存储** - 密码、私钥内容、密钥密码在磁盘上 AES 加密
 
 ---
 
@@ -33,21 +38,19 @@
 |------|---------|---------|-----------|-------|-------|
 | **跨平台** | ✅ Win/Lin/Mac | ✅ Win/Lin/Mac | ❌ Windows | ❌ Windows | ✅ Win/Lin/Mac |
 | **开源免费** | ✅ MIT | ❌ 收费 | ❌ 收费 | ✅ 免费 | ✅ 免费 |
-| **配置同步** | ✅ Gist | ✅ Termius Cloud | ❌ | ❌ | ❌ |
+| **配置同步** | ✅ GitHub Gist | ✅ Termius Cloud | ❌ | ❌ | ❌ |
 | **跳板机** | ✅ | ✅ | ✅ | ❌ | ✅ |
 | **多标签页** | ✅ | ✅ | ✅ | ❌ | ✅ |
 | **加密存储** | ✅ | ✅ | ✅ | ❌ | ❌ |
-| **自托管同步** | ✅ Gitee | ❌ | ❌ | ❌ | ❌ |
+| **导入导出** | ✅ JSON | ✅ | ❌ | ❌ | ❌ |
 
 ### 核心优势
 
 1. **完全开源** - MIT 许可证，代码完全透明
 
-2. **自托管同步** - 支持 Gitee Gist，无需第三方云服务
+2. **隐私优先** - 敏感字段本地加密；同步目标是自己的私有 Gist
 
-3. **隐私优先** - 所有数据本地加密存储
-
-4. **Flutter 开发** - 现代化 UI，一套代码多平台
+3. **Flutter 开发** - 现代化 UI，一套代码多平台
 
 ---
 
@@ -99,9 +102,10 @@ chmod +x lbpSSH
 
 ### 前置要求
 
-- Flutter SDK (3.10.7+)
-- Dart SDK
+- Flutter **3.44.4+**（Dart SDK `^3.12`）
 - Desktop platform support (Windows, Linux, macOS)
+
+> CI 固定 Flutter 版本为 `3.44.4`（见 `.github/workflows/ci.yml`）。
 
 ### 安装依赖
 
@@ -139,21 +143,17 @@ flutter build macos --release
 
 ## 配置同步
 
-将 SSH 配置同步到云端 Gist，方便多设备共享配置。
-
-### Gitee Gist 同步
-
-1. 访问 [Gitee 个人访问令牌](https://gitee.com/profile/personal_access_tokens) 创建 Token
-2. 在应用的"同步设置"中选择 **Gitee Gist**
-3. 填入 Token，选择是否填写 Gist ID
-4. 点击"保存配置"，然后使用"上传配置"同步到 Gist
-
-### GitHub Gist 同步
+将 SSH 配置同步到私有 GitHub Gist，方便多设备共享。
+仅支持 **GitHub Gist**（早期的 Gitee Gist 支持已从代码中移除）。
 
 1. 访问 [GitHub Settings](https://github.com/settings/tokens/new?scopes=gist) 创建 Personal Access Token（需勾选 `gist` 权限）
-2. 在应用的"同步设置"中选择 **GitHub Gist**
-3. 填入 Token，选择是否填写 Gist ID
-4. 点击"保存配置"，然后使用"上传配置"同步到 Gist
+2. 在"同步设置"中填入 Token，选择是否填写 Gist ID（留空则首次上传自动创建）
+3. 点击"保存配置"，然后使用"上传配置"同步到 Gist
+
+说明：
+
+- **下载**会先做冲突检测（相同连接 ID 但版本/时间不同），冲突会以错误对话框提示。
+- "自动同步"开关和间隔目前只保存到配置中，还没有后台定时器——同步需手动点上传/下载。
 
 ---
 
@@ -166,88 +166,81 @@ flutter build macos --release
    - 连接名称
    - 主机地址和端口
    - 用户名
-   - 选择认证方式（密码/密钥/密钥+密码）
-   - 输入相应的认证信息
-3. 可选：配置跳板机
+   - 选择认证方式：
+     - 密码认证
+     - 密钥认证
+     - 密钥+密码认证
+     - SSH Config（从 `~/.ssh/config` 选择主机）
+3. 可选：配置跳板机、SOCKS5 代理、备注
 4. 点击"保存"
 
 ### 连接管理
 
-- 点击连接列表中的连接快速打开终端
-- 支持多标签页同时连接多个服务器
-- 标签页支持拖拽排序
+- 点击连接列表中的连接打开终端
+- 支持多标签页同时连接多个服务器（以及本地终端）
 - 支持拖拽文件到终端上传
+- 侧边栏支持搜索过滤连接
+- 终端下方状态栏：连接状态、连接时长、`user@host`、重连按钮
+
+### 终端
+
+- 内置搜索栏（`Ctrl+F` / `Cmd+F` 打开，`F3` / `Cmd+G` 下一个，`Shift+F3` / `Cmd+Shift+G` 上一个）
+- 键盘协议（Kitty `CSI > 1 u`）可在 设置 → 终端设置 中开关
+- 终端设置：字体、字号、字重、字间距、行高、内边距、配色、本地 Shell 路径
 
 ### 文件传输
 
-lbpSSH 使用 Kitty 协议的 OSC 5113 实现文件传输。
+lbpSSH 通过 SFTP（`dartssh2`）浏览远程文件，SFTP 不可用时回退到 shell 命令（`ls -la`、`mkdir`、`rm`、`rmdir`）。
+上传/下载使用 Kitty 文件传输协议（OSC 5113）。
 
-> **注意**: 远程服务器需要安装 Kitty 的 `ki` 工具才能接收文件
-
-- **已实现**: 文件上传、文件列表浏览、文件下载
+> **注意**: 上传/下载需要远端有 Kitty 文件传输工具 —— lbpSSH 会用 `ki version` 探测
 
 ---
 
-## Kitty 协议支持
+## 终端协议支持
 
-lbpSSH 全面支持 Kitty 终端协议，提供丰富的终端增强功能。
+### 应用内实际启用
 
-### 已实现功能
+| 功能 | 协议 | 位置 |
+|------|------|------|
+| 文件传输（上传/下载） | OSC 5113 | `lib/domain/services/kitty_file_transfer_service.dart` + SFTP 浏览器 |
+| 剪贴板读写 | OSC 52 | `lib/domain/services/terminal_service.dart` |
+| 桌面通知 | OSC 99 / OSC 777 | kterm → `TerminalSession.notificationStream` → 应用内 Snackbar |
+| 内联图片（Kitty Graphics） | APC `G`（`ESC _ G … ST`） | kterm `GraphicsManager` + `lib/presentation/widgets/graphics_overlay.dart` |
+| 键盘协议 | Kitty `CSI > 1 u` | kterm `setKittyMode`（终端设置开关） |
+| 终端搜索 | kterm 搜索栏 | `TerminalView(showSearchBar: true)` |
 
-| 功能 | 协议 |
-|------|------|
-| 文件传输 | OSC 5113 |
-| 桌面通知 | OSC 99 |
-| 图像显示 | OSC 71 |
-| Shell 集成 | OSC 133 |
-| 超链接 | OSC 8 |
-| 鼠标指针 | OSC 22 |
-| 颜色栈 | OSC 4, 21 |
-| 文本大小 | - |
-| 终端标记 | - |
-| 窗口标题 | OSC 0, 1, 2 |
-| 提示符颜色 | OSC 10-132, 708 |
-| 键盘协议 | OSC 1, 2, 200, 201 |
-| 远程控制 | OSC 5xx |
-| 终端模式 | SM/RM |
-| 会话管理 | - |
-| 终端操作 | OSC 5 |
-| 下划线样式 | OSC 4:58 |
-| 扩展搜索 | - |
-| 程序启动 | OSC 6 |
-| 多光标 | OSC 6 > |
-| 广色域 | - |
-| 滚动控制 | OSC 2026 |
-| 窗口布局 | OSC 20 |
-| 终端截图 | OSC 20 |
+### kterm 已解析但应用未接入
 
-### 文件传输增强
+- 超链接（OSC 8）—— kterm 解析并保存，lbpSSH 尚未渲染或打开
+- Shell 集成（OSC 133）—— kterm 通过 `onPrivateOSC` 转发，lbpSSH 只处理 OSC 5113
+- 窗口标题（OSC 0/1/2）—— kterm 有 `onTitleChange`，应用未订阅
 
-- ✅ 文件上传
-- ✅ 拖拽上传
-- ✅ 文件列表浏览
-- ✅ 文件下载
-- ✅ 目录导航 (cd, cd ..)
-- ✅ 目录操作 (mkdir, rm, rmdir)
-- ✅ 压缩传输 (compression=zlib)
-- ✅ 符号链接
-- ✅ 元数据保留
-- ✅ 传输取消
-- ✅ 静默模式
-- ✅ 密码授权
+### 协议辅助服务（未接入 UI）
 
-### 安装 ki 工具
+`lib/domain/services/kitty_*_service.dart` 还包含独立的协议编解码服务：通知、图形、布局、截图、远程控制、
+键盘、终端模式、会话、多光标、下划线样式、广色域、搜索、程序启动、终端操作、文本大小、终端标记、
+指针形状、颜色栈、提示符颜色、窗口标题。这些类**没有被 UI 实例化**，仅由单元测试覆盖，不要当作已发布功能。
 
-> **注意**: 远程服务器需要安装 Kitty 的 `ki` 工具才能使用文件传输功能
+### 文件传输能力（服务层）
+
+- ✅ 文件上传（`sendFile`）与拖拽上传
+- ✅ 文件下载（`downloadFile`）
+- ✅ 文件列表浏览、目录导航、新建/删除目录、删除文件
+- ✅ 目录树上传（`sendDirectory`）与符号链接上传（`sendSymlink`）
+- ✅ 压缩传输（`compression=zlib`）、静默模式、预共享密码、传输取消
+- ✅ 元数据保留（permissions、mtime）
+- ✅ 协议探测（`checkProtocolSupport`）
+
+> UI 目前只暴露上传、下载、新建文件夹、删除、刷新；其余能力需通过 `KittyFileTransferService` 调用。
+
+### 远端辅助工具
+
+应用期望远端有名为 `ki` 的 Kitty 文件传输工具（通过 `ki version` 探测）：
 
 ```bash
-# 方法一：从源码编译
-git clone https://github.com/kovidgoyal/kitty
-cd kitty
-python3 setup.py ki
-
-# 方法二：使用 pip
-pip3 install kitty-cli
+# 官方随 kitty 发布提供独立静态二进制
+# https://github.com/kovidgoyal/kitty/releases
 ```
 
 ---
@@ -256,23 +249,30 @@ pip3 install kitty-cli
 
 ```
 lib/
-├── main.dart                    # 应用入口
-├── core/                        # 核心配置
-│   ├── theme/                   # 主题配置
-│   └── constants/               # 常量定义
-├── data/                         # 数据层
-│   ├── models/                  # 数据模型
-│   └── repositories/             # 数据仓库
-├── domain/                       # 业务逻辑层
-│   └── services/                # 业务服务
-├── l10n/                         # 本地化(ARB 文件)
-├── presentation/                 # 展示层
+├── main.dart                    # 应用入口，ProviderScope 注入
+├── core/                        # 主题（LinearColors/LinearSpacing）与常量
+├── data/                        # 数据层
+│   ├── models/                  # JSON 序列化模型
+│   └── repositories/            # 连接配置仓库
+├── domain/                      # 业务逻辑层
+│   ├── models/                  # 纯数据类型（SyncConfig 等）
+│   └── services/                # SSH、终端、SFTP/Kitty、同步、导入导出…
+├── l10n/                        # 手写 AppLocalizations + ARB 源文件
+├── presentation/                # 展示层
+│   ├── providers/               # Riverpod NotifierProvider
 │   ├── screens/                 # 页面
-│   ├── widgets/                 # 组件
-│   └── providers/               # 状态管理
-├── tui/                          # TUI 模式(终端界面)
-└── utils/                        # 工具类
+│   └── widgets/                 # 组件
+├── tui/                         # 实验性 TUI 界面（见下方说明）
+└── utils/                       # 加密、颜色、大小格式化、Sentry、校验
+bin/lbpssh_tui.dart              # 实验性 TUI 入口
+test/                            # 单元 / widget / golden / 基准测试
+integration_test/                # Flutter 集成测试
+docs/                            # 设计计划、审计、调试记录
 ```
+
+> **TUI 说明**：`lib/tui/` 与 `bin/lbpssh_tui.dart` 属实验性代码。当前入口**无法运行**
+> （`dart run bin/lbpssh_tui.dart` 会因为 `ConnectionRepository` 依赖 Flutter 的
+> `path_provider` / `dart:ui` 而失败），只有列表/表单/ssh 启动逻辑有单元测试。
 
 ---
 
@@ -281,19 +281,22 @@ lib/
 | 技术 | 用途 |
 |------|------|
 | Flutter | UI 框架 |
-| dartssh2 | SSH 客户端 |
+| dartssh2 | SSH 客户端（会话、SFTP、端口转发） |
 | kterm | 终端模拟器 |
-| flutter_pty | 伪终端支持 |
-| flutter_riverpod | 状态管理 |
-| dio | HTTP 客户端 |
-| pointycastle | 加密 |
-| sentry | 错误追踪 |
-| shared_preferences | 本地存储 |
+| flutter_pty | 本地伪终端支持 |
+| flutter_riverpod | 状态管理（`NotifierProvider`） |
+| dio | HTTP 客户端（GitHub Gist 同步） |
+| pointycastle | 存储凭据的 AES 加密 |
+| json_annotation | 模型序列化（`build_runner`） |
+| sentry | 错误追踪（`--dart-define=SENTRY_DSN=`） |
+| shared_preferences | 应用与同步配置存储 |
+| path_provider | 配置目录解析 |
 | socks5_proxy | SOCKS5 代理支持 |
 | window_manager | 窗口管理 |
-| file_picker | 文件导入导出 |
+| desktop_drop / cross_file | 拖拽上传 |
+| file_picker | 文件导入导出与选择器 |
 | url_launcher | 打开外部链接 |
-| utopia_tui | TUI 框架 |
+| utopia_tui | TUI 框架（实验性） |
 
 ---
 
@@ -314,10 +317,23 @@ lib/
 dart run build_runner build --delete-conflicting-outputs
 ```
 
-### 代码分析
+### 代码分析与格式化
 
 ```bash
 flutter analyze
+dart format --set-exit-if-changed .
+```
+
+### 测试
+
+```bash
+flutter test
+```
+
+`test/integration/` 下的 SSH 集成测试默认跳过，需显式开启：
+
+```bash
+ENABLE_SSH_INTEGRATION_TESTS=1 SSH_TEST_HOST=localhost SSH_TEST_USER=test flutter test
 ```
 
 ---

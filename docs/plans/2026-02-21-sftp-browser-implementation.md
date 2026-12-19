@@ -1,5 +1,7 @@
 # SFTP Browser Implementation Plan
 
+> **实施状态**：✅ 已完成 — 见 `sftp_browser_screen.dart` / `sftp_provider.dart`。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Add SFTP file browser to lbpSSH with connection list entry, multi-tab support, and full file management capabilities.

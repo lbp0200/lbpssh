@@ -1,5 +1,7 @@
 # 终端拖拽上传功能实现计划
 
+> **实施状态**：✅ 已完成 — 见 `terminal_view.dart` 的 `_TerminalDropTarget` / `_handleFileDrop`。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** 在终端界面添加拖拽上传功能，用户可以将本地文件拖拽到终端窗口直接上传到远程服务器

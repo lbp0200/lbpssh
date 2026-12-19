@@ -660,7 +660,7 @@ Expected: No errors
 
 - [x] **Step 4: Run tests**
 
-Run: `flutter test test/widgets/connection_list_test.dart`
+Run: `flutter test test/presentation/widgets/connection_list_test.dart`
 Expected: All tests pass
 
 - [x] **Step 5: Commit**
@@ -1065,7 +1065,7 @@ Expected: No errors
 
 - [x] **Step 4: Run tests**
 
-Run: `flutter test test/widgets/terminal_status_bar_test.dart`
+Run: `flutter test test/presentation/widgets/terminal_status_bar_test.dart`
 Expected: All tests pass
 
 - [x] **Step 5: Commit**

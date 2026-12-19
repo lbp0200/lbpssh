@@ -8,7 +8,7 @@
 
 **Status:** ✅ Completed (`LinearColors`/`LinearSpacing`/`LinearRadius`/`LinearDuration` all live in `app_theme.dart`, 173+ usages across screens)
 
-**Tech Stack:** Flutter 3.10.7+, Provider, Material 3, kterm terminal emulator
+**Tech Stack:** Flutter 3.44.4+, Riverpod (migrated from Provider during implementation), Material 3, kterm terminal emulator
 
 ---
 

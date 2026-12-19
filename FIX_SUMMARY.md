@@ -1,5 +1,11 @@
 # SSH Welcome Banner Truncation - Fix Summary
 
+> **⚠️ 历史记录（2026-04-11，commit `d79eb70`）**：本文是当时修复 MOTD 截断问题的档案。
+
+> 现状：`ssh_service.dart` 仍按「PTY 优先、非 PTY 回退」打开 shell（参考 `_openInteractiveSession()`），
+> 并新增了算法协商失败时的兼容重连（`ssh_legacy_algorithms.dart`）。文中提到的 `test/integration/ssh_pty_diagnostic_test.dart` 已不存在；
+> `test/integration/ssh_pty_comparison_test.dart` 需设置 `ENABLE_SSH_INTEGRATION_TESTS=1` 才会运行。
+
 ## Problem
 SSH welcome banner (MOTD) was truncated when connecting via PTY mode - only 3 lines visible instead of the full 24-line welcome with ASCII art.
 

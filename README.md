@@ -6,7 +6,7 @@ Cross-platform SSH Terminal Manager
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-green.svg)](#)
-[![Flutter](https://img.shields.io/badge/Flutter-3.10.7+-blue.svg)](#)
+[![Flutter](https://img.shields.io/badge/Flutter-3.44.4+-blue.svg)](#)
 [![CI](https://github.com/lbp0200/lbpssh/actions/workflows/ci.yml/badge.svg)](https://github.com/lbp0200/lbpssh/actions/workflows/ci.yml)
 
 [English](README.md) | [中文](README.zh-CN.md)
@@ -18,12 +18,17 @@ Cross-platform SSH Terminal Manager
 ## Features
 
 - **SSH Connection Management** - Add, edit, delete SSH connections
-- **Multiple Authentication Methods** - Password, Private Key, Private Key + Password
-- **Jump Host Support** - Connect through jump/bastion hosts
-- **Terminal Emulator** - Full interactive terminal based on kterm
-- **Multi-tab Support** - Manage multiple SSH connections simultaneously
-- **Configuration Sync** - Sync to Gitee Gist or GitHub Gist
-- **Encrypted Storage** - Sensitive data encrypted locally
+- **Multiple Authentication Methods** - Password, Private Key, Private Key + Passphrase, `~/.ssh/config` host entries
+- **Jump Host Support** - Connect through jump/bastion hosts (direct-tcpip forwarding)
+- **SOCKS5 Proxy** - Connect through a SOCKS5 proxy with optional authentication
+- **Terminal Emulator** - Full interactive terminal based on kterm (Kitty keyboard protocol, inline images, search bar)
+- **Local Terminal** - PTY-backed local shell tab next to SSH sessions
+- **Multi-tab Support** - Open several remote and local sessions at once, with a status bar (state, session duration, reconnect)
+- **SFTP File Browser** - Browse, upload, download, create folder, delete files on the remote host
+- **Drag & Drop Upload** - Drop files onto the terminal to upload them
+- **Import / Export** - Export connections to a local JSON file and import them back (with preview, overwrite or prefix mode)
+- **Configuration Sync** - Sync connections to a private GitHub Gist
+- **Encrypted Storage** - Passwords, private key contents and passphrases are AES-encrypted on disk
 
 ---
 
@@ -33,21 +38,19 @@ Cross-platform SSH Terminal Manager
 |---------|--------|---------|-----------|-------|-------|
 | **Cross-platform** | ✅ Win/Lin/Mac | ✅ Win/Lin/Mac | ❌ Windows | ❌ Windows | ✅ Win/Lin/Mac |
 | **Open Source & Free** | ✅ MIT | ❌ Paid | ❌ Paid | ✅ Free | ✅ Free |
-| **Config Sync** | ✅ Gist | ✅ Termius Cloud | ❌ | ❌ | ❌ |
+| **Config Sync** | ✅ GitHub Gist | ✅ Termius Cloud | ❌ | ❌ | ❌ |
 | **Jump Host** | ✅ | ✅ | ✅ | ❌ | ✅ |
 | **Multi-tab** | ✅ | ✅ | ✅ | ❌ | ✅ |
 | **Encrypted Storage** | ✅ | ✅ | ✅ | ❌ | ❌ |
-| **Self-hosted Sync** | ✅ Gitee | ❌ | ❌ | ❌ | ❌ |
+| **Import / Export** | ✅ JSON | ✅ | ❌ | ❌ | ❌ |
 
 ### Key Advantages
 
 1. **Fully Open Source** - MIT license, completely transparent code
 
-2. **Self-hosted Sync** - Gitee Gist support, no third-party cloud required
+2. **Privacy First** - All sensitive fields encrypted locally; sync target is your own private Gist
 
-3. **Privacy First** - All data encrypted locally
-
-4. **Flutter Based** - Modern UI, single codebase multi-platform
+3. **Flutter Based** - Modern UI, single codebase multi-platform
 
 ---
 
@@ -99,9 +102,10 @@ chmod +x lbpSSH
 
 ### Requirements
 
-- Flutter SDK (3.10.7+)
-- Dart SDK
+- Flutter **3.44.4+** (Dart SDK `^3.12`)
 - Desktop platform support (Windows, Linux, macOS)
+
+> The pinned Flutter version in CI (`.github/workflows/ci.yml`) is `3.44.4`.
 
 ### Install Dependencies
 
@@ -139,12 +143,18 @@ flutter build macos --release
 
 ## Configuration Sync
 
-Sync SSH config to GitHub Gist for multi-device sharing.
+Sync SSH config to a private GitHub Gist for multi-device sharing.
+Only **GitHub Gist** is supported (the older Gitee Gist support was removed from the codebase).
 
 1. Create a Personal Access Token at [GitHub Settings](https://github.com/settings/tokens/new?scopes=gist) (need `gist` scope)
 2. Enter token in sync settings
 3. Optionally fill Gist ID (leave blank to auto-create on first upload)
 4. Save config, then use "Upload" to sync
+
+Notes:
+
+- **Download** checks for conflicts (same connection id, different version/timestamp) before overwriting local data; conflicts surface as an error dialog.
+- The "auto sync" switch and interval are stored in the config, but no background timer is implemented yet — sync is triggered manually by Upload/Download.
 
 ---
 
@@ -157,88 +167,85 @@ Sync SSH config to GitHub Gist for multi-device sharing.
    - Connection name
    - Host address and port
    - Username
-   - Auth method (Password/Private Key/Private Key+Password)
-   - Auth info
-3. Optional: Configure jump host
+   - Auth method:
+     - Password
+     - Private Key
+     - Private Key + Passphrase
+     - SSH Config (pick a host from `~/.ssh/config`)
+3. Optional: Configure jump host, SOCKS5 proxy, notes
 4. Click "Save"
 
 ### Connection Management
 
 - Click connection to open terminal
-- Multi-tab for multiple servers
-- Drag to reorder tabs
+- Multi-tab for multiple servers (and local terminals)
 - Drag files to terminal to upload
+- Search/filter the sidebar connection list
+- Status bar under the terminal: connection state, session duration, `user@host`, reconnect button
+
+### Terminal
+
+- Built-in search bar (`Ctrl+F` / `Cmd+F` to open, `F3` / `Cmd+G` for next, `Shift+F3` / `Cmd+Shift+G` for previous)
+- Keyboard protocol (Kitty `CSI > 1 u`) can be toggled in Settings → Terminal Settings
+- Settings → Terminal Settings: font family/size/weight, letter spacing, line height, padding, colors, local shell path
 
 ### File Transfer
 
-lbpSSH uses Kitty protocol OSC 5113 for file transfer.
+lbpSSH browses remote files over SFTP (`dartssh2`), falling back to shell commands (`ls -la`, `mkdir`, `rm`, `rmdir`) when SFTP is unavailable.
+Upload and download use the Kitty file transfer protocol (OSC 5113).
 
-> **Note**: Remote server needs Kitty's `ki` tool installed to receive files
-
-- **Implemented**: File Upload, File list browsing, File download
+> **Note**: Upload/download require a Kitty file-transfer tool on the remote side — lbpSSH probes it with `ki version`
 
 ---
 
-## Kitty Protocol Support
+## Terminal Protocol Support
 
-lbpSSH fully supports Kitty terminal protocol with rich terminal enhancement features.
+### Active in the app
 
-### Implemented Features
+| Feature | Protocol | Where |
+|---------|----------|-------|
+| File transfer (upload/download) | OSC 5113 | `lib/domain/services/kitty_file_transfer_service.dart` + SFTP browser |
+| Clipboard read/write | OSC 52 | `lib/domain/services/terminal_service.dart` |
+| Desktop notifications | OSC 99 / OSC 777 | kterm → `TerminalSession.notificationStream` → in-app snackbar |
+| Inline images (Kitty graphics) | APC `G` (`ESC _ G … ST`) | kterm `GraphicsManager` + `lib/presentation/widgets/graphics_overlay.dart` |
+| Keyboard protocol | Kitty `CSI > 1 u` | kterm `setKittyMode` (toggled by Terminal Settings) |
+| Terminal search | kterm search bar | `TerminalView(showSearchBar: true)` |
 
-| Feature | Protocol |
-|--------|----------|
-| File Transfer | OSC 5113 |
-| Desktop Notifications | OSC 99 |
-| Graphics Protocol | OSC 71 |
-| Shell Integration | OSC 133 |
-| Hyperlinks | OSC 8 |
-| Pointer Shapes | OSC 22 |
-| Color Stack | OSC 4, 21 |
-| Text Sizing | - |
-| Marks | - |
-| Window Title | OSC 0, 1, 2 |
-| Prompt Colors | OSC 10-132, 708 |
-| Keyboard Protocol | OSC 1, 2, 200, 201 |
-| Remote Control | OSC 5xx |
-| Terminal Modes | SM/RM |
-| Session Management | - |
-| Actions | OSC 5 |
-| Underline Styles | OSC 4:58 |
-| Extended Search | - |
-| Program Launch | OSC 6 |
-| Multiple Cursors | OSC 6 > |
-| Wide Gamut Colors | - |
-| Scroll Control | OSC 2026 |
-| Layout Management | OSC 20 |
-| Screenshot | OSC 20 |
+### Parsed by kterm but not wired into the UI
 
-### File Transfer Enhanced
+- Hyperlinks (OSC 8) — parsed and stored by kterm; lbpSSH does not render or open them yet
+- Shell integration (OSC 133) — kterm forwards it via `onPrivateOSC`; lbpSSH only handles OSC 5113
+- Window title (OSC 0/1/2) — kterm exposes `onTitleChange`; the app does not subscribe
 
-- ✅ File Upload
-- ✅ Drag-and-drop upload
-- ✅ File list browsing
-- ✅ File download
-- ✅ Directory navigation (cd, cd ..)
-- ✅ Directory operations (mkdir, rm, rmdir)
-- ✅ Compression (compression=zlib)
-- ✅ Symlink support
-- ✅ Metadata preservation
-- ✅ Transfer cancel
-- ✅ Quiet mode
-- ✅ Password authorization
+### Protocol helper services (not wired)
 
-### Install ki tool
+`lib/domain/services/kitty_*_service.dart` also contains standalone protocol encoders/parsers for
+notifications, graphics, layout, screenshots, remote control, keyboard, terminal modes, sessions,
+multiple cursors, underline styles, wide-gamut colors, search, launch, actions, text sizing, marks,
+pointer shapes, color stack, prompt colors and window titles. These classes are **not instantiated
+by the UI** — they are only covered by unit tests. Do not treat them as shipped user-facing features.
 
-> **Note**: Remote server needs Kitty's `ki` tool for file transfer
+### File transfer features (service layer)
+
+- ✅ File upload (`sendFile`) and drag-and-drop upload
+- ✅ File download (`downloadFile`)
+- ✅ File list browsing, directory navigation, create/remove directory, remove file
+- ✅ Directory tree upload (`sendDirectory`) and symlink upload (`sendSymlink`)
+- ✅ Compression (`compression=zlib`), quiet mode, pre-shared password auth, transfer cancel
+- ✅ Metadata preservation (permissions, mtime)
+- ✅ Protocol probing (`checkProtocolSupport`)
+
+> The UI currently exposes upload, download, new folder, delete and refresh. The remaining
+> capabilities are available through `KittyFileTransferService` only.
+
+### Remote helper tool
+
+The app expects a Kitty file-transfer capable binary named `ki` on the remote host
+(probed via `ki version`):
 
 ```bash
-# Method 1: Build from source
-git clone https://github.com/kovidgoyal/kitty
-cd kitty
-python3 setup.py ki
-
-# Method 2: Use pip
-pip3 install kitty-cli
+# Prebuilt standalone binaries are published with kitty releases
+# https://github.com/kovidgoyal/kitty/releases
 ```
 
 ---
@@ -247,23 +254,30 @@ pip3 install kitty-cli
 
 ```
 lib/
-├── main.dart                    # App entry point
-├── core/                        # Core config
-│   ├── theme/                   # Theme
-│   └── constants/               # Constants
-├── data/                         # Data layer
-│   ├── models/                  # Data models
-│   └── repositories/             # Repositories
-├── domain/                       # Business logic
-│   └── services/                # Services
-├── l10n/                         # Localization (ARB files)
-├── presentation/                 # Presentation layer
-│   ├── screens/                 # Screens
-│   ├── widgets/                 # Widgets
-│   └── providers/               # State management
-├── tui/                          # TUI mode (terminal UI)
-└── utils/                        # Utilities
+├── main.dart                    # App entry point, DI via ProviderScope
+├── core/                        # Theme (LinearColors/LinearSpacing) & constants
+├── data/                        # Models (JSON-serializable) & repositories
+│   ├── models/
+│   └── repositories/
+├── domain/                      # Business logic
+│   ├── models/                  # Pure data types (SyncConfig, ...)
+│   └── services/                # SSH, terminal, SFTP/Kitty, sync, import/export...
+├── l10n/                        # Hand-written AppLocalizations + ARB sources
+├── presentation/                # Flutter UI
+│   ├── providers/               # Riverpod NotifierProviders
+│   ├── screens/
+│   └── widgets/
+├── tui/                         # Experimental TUI screens (see note below)
+└── utils/                       # Encryption, color, sizes, Sentry, validators
+bin/lbpssh_tui.dart              # Experimental TUI entry point
+test/                            # Unit / widget / golden / benchmark tests
+integration_test/                # Flutter integration tests
+docs/                            # Design plans, audits, debug notes
 ```
+
+> **TUI note**: `lib/tui/` and `bin/lbpssh_tui.dart` are experimental. The entry point currently
+> fails to run (`dart run bin/lbpssh_tui.dart`) because `ConnectionRepository` depends on Flutter
+> (`path_provider` / `dart:ui`). Only the list/form/ssh-launcher logic is unit-tested.
 
 ---
 
@@ -272,19 +286,22 @@ lib/
 | Technology | Purpose |
 |------------|---------|
 | Flutter | Cross-platform UI |
-| dartssh2 | SSH Client |
-| kterm | Terminal Emulator |
-| flutter_pty | PTY Support |
-| flutter_riverpod | State Management |
-| dio | HTTP Client |
-| pointycastle | Encryption |
-| sentry | Error Tracking |
-| shared_preferences | Local Storage |
-| socks5_proxy | SOCKS5 Proxy Support |
-| window_manager | Window Management |
-| file_picker | File Import/Export |
-| url_launcher | Open External Links |
-| utopia_tui | TUI Framework |
+| dartssh2 | SSH client (sessions, SFTP, port forwarding) |
+| kterm | Terminal emulator |
+| flutter_pty | Local PTY support |
+| flutter_riverpod | State management (`NotifierProvider`) |
+| dio | HTTP client (GitHub Gist sync) |
+| pointycastle | AES encryption for stored credentials |
+| json_annotation | Model serialization (`build_runner`) |
+| sentry | Error tracking (`--dart-define=SENTRY_DSN=`) |
+| shared_preferences | App & sync config storage |
+| path_provider | Config directory resolution |
+| socks5_proxy | SOCKS5 proxy support |
+| window_manager | Window management |
+| desktop_drop / cross_file | Drag-and-drop upload |
+| file_picker | File import/export and pickers |
+| url_launcher | Open external links |
+| utopia_tui | TUI framework (experimental) |
 
 ---
 
@@ -303,10 +320,23 @@ lib/
 dart run build_runner build --delete-conflicting-outputs
 ```
 
-### Code Analysis
+### Code Analysis & Formatting
 
 ```bash
 flutter analyze
+dart format --set-exit-if-changed .
+```
+
+### Tests
+
+```bash
+flutter test
+```
+
+SSH integration tests (`test/integration/`) are skipped unless enabled:
+
+```bash
+ENABLE_SSH_INTEGRATION_TESTS=1 SSH_TEST_HOST=localhost SSH_TEST_USER=test flutter test
 ```
 
 ---

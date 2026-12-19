@@ -2,7 +2,10 @@
 
 **Date**: 2026-03-28
 **Status**: Approved
+
 **Approach**: Refined Modern — Keep layout, improve dark mode quality, spacing/typography, component polish
+
+> **复核（2026-12）**：✅ Approved（已被 `2026-04-05-lbpssh-linear-redesign-design.md` 的 Linear 设计体系取代）
 
 ---
 

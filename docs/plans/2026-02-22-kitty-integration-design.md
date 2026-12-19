@@ -1,5 +1,7 @@
 # Kitty 协议功能集成设计
 
+> **实施状态**：✅ 已完成 — 通知走应用内 Snackbar（`TerminalSession.notificationStream`），剪贴板用 Flutter 内置 `Clipboard`（未引入 `super_clipboard`），图形用 `GraphicsOverlayWidget` + kterm `GraphicsManager`。
+
 ## 背景
 
 lbpSSH 使用 kterm 作为终端模拟器，kterm 已经支持部分 Kitty 协议功能，需要将以下功能集成到 Flutter 应用中：

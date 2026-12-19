@@ -1,5 +1,12 @@
 # SSH 输入字符重复问题记录
 
+> **⚠️ 现状说明（2026-12）**：本文记录的 `hardwareKeyboardOnly: true` 方案**并未合入当前代码**——
+
+> `lib/presentation/widgets/terminal_view.dart` 的 `TerminalView` 未设置 `hardwareKeyboardOnly`（该项曾在 2026-02-20 的 `1ff3e82` 中为 `false`，2026-05-30 的 `ef94f98` 中已移除），
+> 因此 IME 仍可用。上游 kterm 已在 1.4.1 修复 macOS IME 粘贴重复、在 1.6.0 修复「IME composition commit 被当 bracketed paste 发送」
+> （`terminal_view.dart` `_onInsert` 的 `fromComposing` 分支即依赖该行为），lbpSSH 当前使用 kterm 1.6.1。
+> 本文的根因分析与教训仍有参考价值，但「架构上切断不可控路径」的建议不代表现行实现。
+
 ## 问题现象
 
 连接远程服务器后，输入 `ls` 终端显示 `lls`（`l` 被重复一次），本地终端正常。

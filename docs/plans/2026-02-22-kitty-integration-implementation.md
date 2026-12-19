@@ -1,5 +1,7 @@
 # Kitty 协议功能集成实现计划
 
+> **实施状态**：✅ 已完成 — 见 `terminal_service.dart` / `graphics_overlay.dart`。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development to implement this plan task-by-task.
 
 **目标：** 集成 Kitty 协议的三个功能：桌面通知、剪贴板支持、终端图形显示

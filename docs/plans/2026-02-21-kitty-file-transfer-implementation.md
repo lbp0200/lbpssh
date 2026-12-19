@@ -1,5 +1,7 @@
 # Kitty File Transfer Implementation Plan
 
+> **实施状态**：✅ 已完成（已被后续「OSC 5113 上传/下载 + SFTP 浏览」方案取代为细节来源）— 见 `kitty_file_transfer_service.dart`。
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Implement Kitty protocol file transfer with progress display in UI.
