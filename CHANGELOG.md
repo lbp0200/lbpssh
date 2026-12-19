@@ -1,3 +1,5 @@
+- docs: 校正文档与实际实现脱节 (30e008f)
+- docs: update CHANGELOG (c00b575)
 - chore(deps): 升级 kterm 1.5.8→1.6.1（含搜索快捷键、中键鼠标、IME、CPR 光标、粘贴泄漏转义序列等修复） (b592810)
 - docs: update CHANGELOG (b110c5e)
 - ci: 升级 GitHub Actions 版本（checkout v7、upload-artifact v7、download-artifact v8） (fb659cc)
