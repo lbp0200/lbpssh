@@ -2,8 +2,7 @@
 
 > **复核（2026-12）**：只有 `KittyFileTransferService` 被界面使用；其余 `kitty_*_service.dart` 已删除。
 
-
-> **实施状态**：✅ 已完成（服务层）— 注意：多数 `kitty_*_service.dart` 未接入 UI，仅 `KittyFileTransferService` 被界面使用。
+> **实施状态**：✅ 已完成（服务层）— 仅 `KittyFileTransferService` 被界面使用；其余 16 个未接入 UI 的 `kitty_*_service.dart` 已删除。
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
