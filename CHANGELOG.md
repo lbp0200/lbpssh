@@ -1,3 +1,5 @@
+- chore(deps): bump release-drafter/release-drafter from 7 to 8 (#88) (97fd2e5)
+- docs: update CHANGELOG (ba7cf4d)
 - chore: 同步 appVersion 1.9.9，补全文档状态标注与 kitty 协议说明 (8c0435d)
 - docs: update CHANGELOG (e30a175)
 - fix(deps): 移除未使用且要求 macOS 11 的 file_drop，修复 macOS 构建 (5d28c88)
