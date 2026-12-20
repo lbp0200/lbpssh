@@ -1,3 +1,5 @@
+- feat(sync): 实现自动同步后台定时器 (9903474)
+- docs: update CHANGELOG (478d1c1)
 - feat(tui): 解耦 Flutter 依赖，TUI 入口可在 Dart VM 运行 (b57b28a)
 - docs: update CHANGELOG (2294bac)
 - chore(deps): 合并 dependabot 升级 — dartssh2 4.5.0、sentry 10.9.0、flutter_riverpod 3.5.0、release-drafter v8 (51f1c65)
