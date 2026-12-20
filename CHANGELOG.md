@@ -1,3 +1,5 @@
+- fix(deps): 移除未使用且要求 macOS 11 的 file_drop，修复 macOS 构建 (5d28c88)
+- docs: update CHANGELOG (4107884)
 - docs: 校正文档与实际实现脱节 (30e008f)
 - docs: update CHANGELOG (c00b575)
 - chore(deps): 升级 kterm 1.5.8→1.6.1（含搜索快捷键、中键鼠标、IME、CPR 光标、粘贴泄漏转义序列等修复） (b592810)
