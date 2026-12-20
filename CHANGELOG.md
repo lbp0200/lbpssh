@@ -1,3 +1,5 @@
+- refactor: 删除 16 个未接入 UI 的 kitty_* 协议死代码（约 4000 行源码 + 6500 行测试） (f4febb5)
+- docs: update CHANGELOG (2829fcb)
 - ci: Ubuntu job 收集行覆盖率并写入 job summary；文档同步 autoSync/TUI/超链接现状 (1d625f1)
 - docs: update CHANGELOG (e3b72a7)
 - feat(terminal): 接入 OSC 8 超链接点击与 OSC 133/OSC 7 Shell 集成 (912be02)
