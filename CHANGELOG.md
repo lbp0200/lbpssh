@@ -1,3 +1,4 @@
+- chore(homebrew): 同步本地 cask 到 v1.10.0 (582cdf8)
 - docs: 修正 kitty 设计/实施文档中「18 个服务均已落地」的过期表述 (714ffeb)
 - docs: update CHANGELOG (160d8bc)
 - docs: 更新 TUI 模式设计文档状态（已可在 Dart VM 运行） (8328f16)
