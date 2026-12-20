@@ -1,12 +1,13 @@
 # Kitty 协议完整实现计划
 
+> **复核（2026-12）**：这些服务**只有 `KittyFileTransferService` 被界面使用**（`sftp_browser_screen.dart` / `terminal_view.dart` / `sftp_provider.dart`）。其余 16 个 `kitty_*_service.dart`（通知/图形/布局/截图/远程控制/键盘/终端模式/会话/多光标/下划线/广色域/搜索/启动/操作/扩展协议）从未被 UI 实例化，已作为死代码删除（连同其单测）。OSC 8 超链接与 OSC 133/7 Shell 集成改由 `hyperlink_resolver.dart` / `shell_integration_parser.dart` 接入。
+
 **日期**: 2026-02-23
 **状态**: 已完成
 **版本**: 1.0
 
 ---
 
-> **复核（2026-12）**：这些服务**只有 `KittyFileTransferService` 被界面使用**（`sftp_browser_screen.dart` / `terminal_view.dart` / `sftp_provider.dart`）。其余 `kitty_*_service.dart` 类由单元测试覆盖但未实例化于 UI，不能算已发布功能。
 
 ## 已实现功能 ✅
 

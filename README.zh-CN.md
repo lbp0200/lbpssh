@@ -217,11 +217,13 @@ lbpSSH 通过 SFTP（`dartssh2`）浏览远程文件，SFTP 不可用时回退�
 
 - 窗口标题（OSC 0/1/2）—— kterm 有 `onTitleChange`，应用未订阅
 
-### 协议辅助服务（未接入 UI）
+### Kitty 服务
 
-`lib/domain/services/kitty_*_service.dart` 还包含独立的协议编解码服务：通知、图形、布局、截图、远程控制、
-键盘、终端模式、会话、多光标、下划线样式、广色域、搜索、程序启动、终端操作、文本大小、终端标记、
-指针形状、颜色栈、提示符颜色、窗口标题。这些类**没有被 UI 实例化**，仅由单元测试覆盖，不要当作已发布功能。
+`lib/domain/services/` 只保留文件传输相关实现：`kitty_file_transfer_service.dart`、
+`kitty_file_transfer_encoder.dart`、`kitty_file_transfer_models.dart` 以及公共基类
+`kitty_service_base.dart`。其余 16 个 `kitty_*` 协议辅助文件（通知、图形、布局、截图、远程控制、
+键盘、终端模式、会话、多光标、下划线样式、广色域、搜索、程序启动、终端操作、文本大小/标记/指针
+形状/颜色栈/提示符颜色/窗口标题）从未被 UI 实例化，属于死代码，已删除。
 
 ### 文件传输能力（服务层）
 

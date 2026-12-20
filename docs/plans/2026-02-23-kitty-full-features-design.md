@@ -1,6 +1,7 @@
 # Kitty 协议文件传输完整实现设计
 
-> **复核（2026-12）**：这些服务**只有 `KittyFileTransferService` 被界面使用**（`sftp_browser_screen.dart` / `terminal_view.dart` / `sftp_provider.dart`）。其余 `kitty_*_service.dart` 类由单元测试覆盖但未实例化于 UI，不能算已发布功能。
+> **复核（2026-12）**：只有 `KittyFileTransferService` 被界面使用；其余 `kitty_*_service.dart` 已删除。
+
 
 **日期**: 2026-02-23
 **状态**: 已批准

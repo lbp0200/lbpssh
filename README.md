@@ -218,13 +218,15 @@ Upload and download use the Kitty file transfer protocol (OSC 5113).
 
 - Window title (OSC 0/1/2) — kterm exposes `onTitleChange`; the app does not subscribe
 
-### Protocol helper services (not wired)
+### Kitty services
 
-`lib/domain/services/kitty_*_service.dart` also contains standalone protocol encoders/parsers for
-notifications, graphics, layout, screenshots, remote control, keyboard, terminal modes, sessions,
-multiple cursors, underline styles, wide-gamut colors, search, launch, actions, text sizing, marks,
-pointer shapes, color stack, prompt colors and window titles. These classes are **not instantiated
-by the UI** — they are only covered by unit tests. Do not treat them as shipped user-facing features.
+Only the file-transfer stack is kept in `lib/domain/services/`:
+`kitty_file_transfer_service.dart`, `kitty_file_transfer_encoder.dart`,
+`kitty_file_transfer_models.dart` and the shared `kitty_service_base.dart`. The 16 other
+`kitty_*` protocol helper files (notifications, graphics, layout, screenshots, remote control,
+keyboard, terminal modes, sessions, multiple cursors, underline styles, wide-gamut colors,
+search, launch, actions, text sizing/marks/pointer shapes/color stack/prompt colors/window
+titles) were dead code — never instantiated by the UI — and were removed.
 
 ### File transfer features (service layer)
 
