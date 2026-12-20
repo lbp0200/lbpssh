@@ -1,3 +1,5 @@
+- chore(deps): 合并 dependabot 升级 — dartssh2 4.5.0、sentry 10.9.0、flutter_riverpod 3.5.0、release-drafter v8 (51f1c65)
+- docs: update CHANGELOG (9ecd2f3)
 - chore(deps): bump release-drafter/release-drafter from 7 to 8 (#88) (97fd2e5)
 - docs: update CHANGELOG (ba7cf4d)
 - chore: 同步 appVersion 1.9.9，补全文档状态标注与 kitty 协议说明 (8c0435d)
