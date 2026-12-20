@@ -1,6 +1,6 @@
 # TUI Mode for lbpSSH
 
-> **实施状态**：⚠️ 实验性 / 不可运行 — 实际落地为 `lib/tui/{tui_controller,tui_router,tui_state,key_parser,ssh_launcher,tui_config_path}.dart` + `lib/tui/screens/{connection_list_screen,connection_form_screen}.dart` + `bin/lbpssh_tui.dart`（无 `tui_app.dart` / `ssh_terminal_screen.dart` / SFTP / 设置页）。`dart run bin/lbpssh_tui.dart` 目前会失败：`ConnectionRepository` 依赖 Flutter（`path_provider` / `dart:ui`）。
+> **实施状态**：⚠️ 实验性 / 部分实现 — 实际落地为 `lib/tui/{tui_controller,tui_router,tui_state,key_parser,ssh_launcher,tui_config_path}.dart` + `lib/tui/screens/{connection_list_screen,connection_form_screen}.dart` + `bin/lbpssh_tui.dart`（无 `tui_app.dart` / `ssh_terminal_screen.dart` / SFTP / 设置页）。`dart run bin/lbpssh_tui.dart` 现已在 Dart VM 上可运行（`ConnectionRepository` 通过 `lib/utils/app_support_dir.dart` / `app_log.dart` 条件导出解耦了 Flutter 依赖）。
 
 ## Overview
 
