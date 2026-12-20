@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/models/ssh_connection.dart';
 import '../../data/repositories/connection_repository.dart';
 import '../../domain/services/app_config_service.dart';
+import '../../domain/services/auto_sync_scheduler.dart';
 import '../../domain/services/import_export_service.dart';
 import '../../domain/services/local_terminal_service.dart';
 import '../../domain/services/ssh_config_service.dart';
@@ -42,6 +43,11 @@ final syncServiceProvider = Provider<SyncService>((ref) {
   final repo = ref.watch(connectionRepositoryProvider);
   return SyncService(repo);
 });
+
+/// AutoSyncScheduler 工厂（测试时可 override 注入假定时器）
+final autoSyncSchedulerFactoryProvider = Provider<AutoSyncScheduler Function()>(
+  (ref) => AutoSyncScheduler.new,
+);
 
 /// ImportExportService 单例
 final importExportServiceProvider = Provider<ImportExportService>((ref) {
