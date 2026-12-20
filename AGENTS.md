@@ -24,16 +24,17 @@ lib/
 ├── domain/                # models (pure data types) + services (SSH, terminal, SFTP/Kitty, sync, import/export)
 ├── l10n/                  # Hand-written AppLocalizations + ARB sources
 ├── presentation/          # providers/ (Riverpod NotifierProvider), screens/, widgets/
-├── tui/                   # Experimental TUI screens (not runnable, see note below)
+├── tui/                   # Experimental TUI screens (runnable, see note below)
 └── utils/                 # Utilities (encryption, color, sizes, sentry, validators)
-bin/lbpssh_tui.dart        # Experimental TUI entry point (currently broken)
+bin/lbpssh_tui.dart        # Experimental TUI entry point (`dart run bin/lbpssh_tui.dart`)
 test/                      # Unit / widget / golden / benchmark tests
 integration_test/          # Flutter integration tests
 docs/                      # Design plans, audits, debug notes
 ```
 
-> `lib/tui/` + `bin/lbpssh_tui.dart` are experimental: `dart run bin/lbpssh_tui.dart` fails
-> because `ConnectionRepository` pulls in Flutter (`path_provider` / `dart:ui`). Only the
+> `lib/tui/` + `bin/lbpssh_tui.dart` are experimental and runnable via `dart run bin/lbpssh_tui.dart`
+> (the data layer uses conditional exports in `lib/utils/app_support_dir.dart` / `app_log.dart`, so
+> `ConnectionRepository` no longer pulls in Flutter/`dart:ui`). Only the
 > list/form/ssh-launcher logic is unit-tested.
 
 ## Commands

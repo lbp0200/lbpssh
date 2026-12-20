@@ -154,7 +154,7 @@ Only **GitHub Gist** is supported (the older Gitee Gist support was removed from
 Notes:
 
 - **Download** checks for conflicts (same connection id, different version/timestamp) before overwriting local data; conflicts surface as an error dialog.
-- The "auto sync" switch and interval are stored in the config, but no background timer is implemented yet — sync is triggered manually by Upload/Download.
+- When "auto sync" is enabled and an access token is set, a background timer uploads the config every N minutes (interval configurable, default 5). Manual Upload/Download still works at any time.
 
 ---
 
@@ -210,11 +210,12 @@ Upload and download use the Kitty file transfer protocol (OSC 5113).
 | Inline images (Kitty graphics) | APC `G` (`ESC _ G … ST`) | kterm `GraphicsManager` + `lib/presentation/widgets/graphics_overlay.dart` |
 | Keyboard protocol | Kitty `CSI > 1 u` | kterm `setKittyMode` (toggled by Terminal Settings) |
 | Terminal search | kterm search bar | `TerminalView(showSearchBar: true)` |
+| Hyperlinks (click to open) | OSC 8 | kterm → `lib/domain/services/hyperlink_resolver.dart` → `url_launcher` (http/https/mailto only) |
+| Shell integration | OSC 133 | kterm `onPrivateOSC` → `lib/domain/services/shell_integration_parser.dart` → `TerminalSession.shellIntegrationStream` |
+| Working directory tracking | OSC 7 | kterm `onPrivateOSC` → `TerminalSession.workingDirectory` |
 
 ### Parsed by kterm but not wired into the UI
 
-- Hyperlinks (OSC 8) — parsed and stored by kterm; lbpSSH does not render or open them yet
-- Shell integration (OSC 133) — kterm forwards it via `onPrivateOSC`; lbpSSH only handles OSC 5113
 - Window title (OSC 0/1/2) — kterm exposes `onTitleChange`; the app does not subscribe
 
 ### Protocol helper services (not wired)
@@ -275,9 +276,11 @@ integration_test/                # Flutter integration tests
 docs/                            # Design plans, audits, debug notes
 ```
 
-> **TUI note**: `lib/tui/` and `bin/lbpssh_tui.dart` are experimental. The entry point currently
-> fails to run (`dart run bin/lbpssh_tui.dart`) because `ConnectionRepository` depends on Flutter
-> (`path_provider` / `dart:ui`). Only the list/form/ssh-launcher logic is unit-tested.
+> **TUI note**: `lib/tui/` and `bin/lbpssh_tui.dart` are an experimental terminal UI that runs with
+> `dart run bin/lbpssh_tui.dart` (pure Dart VM — the data layer no longer pulls in Flutter; config
+> lives at `$LBPSSH_CONFIG_DIR/ssh_connections.json`, default `~/.lbpSSH/`). It only covers
+> connection list + add/edit form + spawning the system `ssh` client; the Flutter GUI remains the
+> main application.
 
 ---
 

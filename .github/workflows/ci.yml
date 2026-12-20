@@ -28,7 +28,31 @@ jobs:
       - run: flutter pub get
       - run: dart format --set-exit-if-changed .
       - run: flutter analyze
-      - run: flutter test --exclude-tags benchmark
+      - name: Run tests with coverage
+        if: matrix.platform == 'ubuntu-latest'
+        run: flutter test --coverage --exclude-tags benchmark
+      - name: Run tests
+        if: matrix.platform != 'ubuntu-latest'
+        run: flutter test --exclude-tags benchmark
+      - name: Coverage summary
+        if: matrix.platform == 'ubuntu-latest'
+        run: |
+          if [ ! -f coverage/lcov.info ]; then
+            echo "coverage/lcov.info not produced, skipping summary"
+            exit 0
+          fi
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          lf = lh = 0
+          with open('coverage/lcov.info') as f:
+              for line in f:
+                  if line.startswith('LF:'):
+                      lf += int(line[3:])
+                  elif line.startswith('LH:'):
+                      lh += int(line[3:])
+          pct = (lh / lf * 100) if lf else 0.0
+          print('## Coverage')
+          print(f'- Line coverage: **{pct:.1f}%** ({lh}/{lf})')
+          PY
       - name: Build Linux
         if: matrix.platform == 'ubuntu-latest'
         run: |

@@ -153,7 +153,7 @@ flutter build macos --release
 说明：
 
 - **下载**会先做冲突检测（相同连接 ID 但版本/时间不同），冲突会以错误对话框提示。
-- "自动同步"开关和间隔目前只保存到配置中，还没有后台定时器——同步需手动点上传/下载。
+- 开启「自动同步」并设置了 Token 后，后台定时器会按间隔（默认 5 分钟，可配置）自动上传配置；手动上传/下载随时可用。
 
 ---
 
@@ -209,11 +209,12 @@ lbpSSH 通过 SFTP（`dartssh2`）浏览远程文件，SFTP 不可用时回退�
 | 内联图片（Kitty Graphics） | APC `G`（`ESC _ G … ST`） | kterm `GraphicsManager` + `lib/presentation/widgets/graphics_overlay.dart` |
 | 键盘协议 | Kitty `CSI > 1 u` | kterm `setKittyMode`（终端设置开关） |
 | 终端搜索 | kterm 搜索栏 | `TerminalView(showSearchBar: true)` |
+| 超链接（点击打开） | OSC 8 | kterm → `lib/domain/services/hyperlink_resolver.dart` → `url_launcher`（仅 http/https/mailto） |
+| Shell 集成 | OSC 133 | kterm `onPrivateOSC` → `lib/domain/services/shell_integration_parser.dart` → `TerminalSession.shellIntegrationStream` |
+| 工作目录追踪 | OSC 7 | kterm `onPrivateOSC` → `TerminalSession.workingDirectory` |
 
 ### kterm 已解析但应用未接入
 
-- 超链接（OSC 8）—— kterm 解析并保存，lbpSSH 尚未渲染或打开
-- Shell 集成（OSC 133）—— kterm 通过 `onPrivateOSC` 转发，lbpSSH 只处理 OSC 5113
 - 窗口标题（OSC 0/1/2）—— kterm 有 `onTitleChange`，应用未订阅
 
 ### 协议辅助服务（未接入 UI）
@@ -270,9 +271,10 @@ integration_test/                # Flutter 集成测试
 docs/                            # 设计计划、审计、调试记录
 ```
 
-> **TUI 说明**：`lib/tui/` 与 `bin/lbpssh_tui.dart` 属实验性代码。当前入口**无法运行**
-> （`dart run bin/lbpssh_tui.dart` 会因为 `ConnectionRepository` 依赖 Flutter 的
-> `path_provider` / `dart:ui` 而失败），只有列表/表单/ssh 启动逻辑有单元测试。
+> **TUI 说明**：`lib/tui/` 与 `bin/lbpssh_tui.dart` 是实验性终端界面，可运行
+> `dart run bin/lbpssh_tui.dart`（纯 Dart VM —— 数据层已不依赖 Flutter；配置在
+> `$LBPSSH_CONFIG_DIR/ssh_connections.json`，默认 `~/.lbpSSH/`）。它只覆盖连接列表 +
+> 新增/编辑表单 + 拉起系统 `ssh`，主应用仍是 Flutter GUI。
 
 ---
 

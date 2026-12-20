@@ -18,8 +18,8 @@
 
 ## Platform Support
 - macOS, Linux, Windows (Flutter desktop)
-- TUI mode: `lib/tui/` + `bin/lbpssh_tui.dart` (utopia_tui) — experimental and currently NOT runnable
-  (`dart run bin/lbpssh_tui.dart` fails: `ConnectionRepository` imports Flutter/`dart:ui`)
+- TUI mode: `lib/tui/` + `bin/lbpssh_tui.dart` — experimental, runnable via `dart run bin/lbpssh_tui.dart`
+  (data layer no longer imports Flutter directly; see conditional exports in `lib/utils/app_support_dir.dart` / `app_log.dart`)
 
 ## Key Dependencies
 - dartssh2 — SSH protocol (sessions, SFTP, port forwarding)
