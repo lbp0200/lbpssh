@@ -1,3 +1,5 @@
+- docs: 更新 TUI 模式设计文档状态（已可在 Dart VM 运行） (8328f16)
+- docs: update CHANGELOG (810fe1a)
 - refactor: 删除 16 个未接入 UI 的 kitty_* 协议死代码（约 4000 行源码 + 6500 行测试） (f4febb5)
 - docs: update CHANGELOG (2829fcb)
 - ci: Ubuntu job 收集行覆盖率并写入 job summary；文档同步 autoSync/TUI/超链接现状 (1d625f1)
