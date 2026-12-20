@@ -8,6 +8,7 @@ import 'package:lbp_ssh/data/models/terminal_config.dart';
 import 'package:lbp_ssh/domain/services/terminal_service.dart';
 import 'package:lbp_ssh/domain/services/terminal_input_service.dart';
 import 'package:lbp_ssh/domain/services/local_terminal_service.dart';
+import 'package:lbp_ssh/domain/services/shell_integration_parser.dart';
 import 'package:lbp_ssh/domain/services/ssh_service.dart';
 
 // Mock TerminalInputService for testing
@@ -631,6 +632,109 @@ void main() {
         await Future<void>.delayed(Duration.zero);
 
         expect(events, isEmpty);
+      },
+    );
+  });
+
+  group('TerminalSession Shell Integration (OSC 133) 与工作目录 (OSC 7)', () {
+    late TerminalSession session;
+    late List<ShellIntegrationEvent> events;
+
+    setUp(() {
+      session = TerminalSession(
+        id: 'shell-int-test',
+        name: 'ShellInt',
+        inputService: MockTerminalInputService(),
+      );
+      events = [];
+      session.shellIntegrationStream.listen(events.add);
+    });
+
+    void fireOsc133(List<String> args) {
+      session.terminal.onPrivateOSC?.call('133', args);
+    }
+
+    test('Given OSC 133 A, When fired, Then emits promptStart event', () async {
+      fireOsc133(['A']);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(events, hasLength(1));
+      expect(events.single.mark, ShellIntegrationMark.promptStart);
+      expect(
+        session.lastShellIntegrationEvent?.mark,
+        ShellIntegrationMark.promptStart,
+      );
+    });
+
+    test(
+      'Given OSC 133 D with exit code, When fired, Then emits commandEnd with exitCode',
+      () async {
+        fireOsc133(['D', '1']);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(events, hasLength(1));
+        expect(events.single.mark, ShellIntegrationMark.commandEnd);
+        expect(events.single.exitCode, 1);
+      },
+    );
+
+    test(
+      'Given OSC 133 D with cwd=, When fired, Then workingDirectory updates',
+      () async {
+        fireOsc133(['D', 'exit=0', 'cwd=%2Ftmp%2Fwork']);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(session.workingDirectory, '/tmp/work');
+      },
+    );
+
+    test(
+      'Given unknown OSC 133 mark, When fired, Then no event emitted',
+      () async {
+        fireOsc133(['Z']);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(events, isEmpty);
+        expect(session.lastShellIntegrationEvent, isNull);
+      },
+    );
+
+    test(
+      'Given OSC 7 file URI, When fired, Then workingDirectory updates',
+      () async {
+        session.terminal.onPrivateOSC?.call('7', ['file://host/Users/me']);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(session.workingDirectory, '/Users/me');
+      },
+    );
+
+    test(
+      'Given local session and OSC 7, When fired, Then name reflects folder',
+      () async {
+        final localSession = TerminalSession(
+          id: 'local-shell-int',
+          name: 'local /',
+          inputService: MockTerminalInputService(),
+          isLocal: true,
+        );
+
+        localSession.terminal.onPrivateOSC?.call('7', ['file://host/tmp/proj']);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(localSession.workingDirectory, '/tmp/proj');
+        expect(localSession.name, 'local proj');
+      },
+    );
+
+    test(
+      'Given invalid OSC 7 payload, When fired, Then workingDirectory unchanged',
+      () async {
+        final before = session.workingDirectory;
+        session.terminal.onPrivateOSC?.call('7', ['relative/path']);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(session.workingDirectory, before);
       },
     );
   });

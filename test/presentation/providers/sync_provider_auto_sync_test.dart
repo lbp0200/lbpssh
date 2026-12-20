@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -159,7 +157,7 @@ void main() {
       () async {
         when(() => mockSyncService.getConfig()).thenReturn(_config());
         when(() => mockSyncService.uploadConfig()).thenAnswer((_) async {});
-        final now = DateTime(2026, 1, 1);
+        final now = DateTime(2026, 1, 2);
         when(() => mockSyncService.lastSyncTime).thenReturn(now);
         final scheduler = RecordingScheduler();
         final container = makeContainer(scheduler);

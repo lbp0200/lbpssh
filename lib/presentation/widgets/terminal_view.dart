@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kterm/kterm.dart';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:cross_file/cross_file.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../providers/app_config_provider.dart';
 import '../providers/connection_provider.dart';
@@ -13,6 +14,7 @@ import '../providers/terminal_provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/ssh_connection.dart';
 import '../../data/models/terminal_config.dart';
+import '../../domain/services/hyperlink_resolver.dart';
 import '../../domain/services/terminal_service.dart';
 import '../../domain/services/kitty_file_transfer_service.dart';
 import '../../l10n/app_localizations.dart';
@@ -264,6 +266,29 @@ class _TerminalViewWithSelectionState
     super.dispose();
   }
 
+  /// 点击终端单元格：命中 OSC 8 超链接时在系统浏览器打开。
+  Future<void> _handleTapUp(CellOffset offset) async {
+    final uri = resolveHyperlinkAt(widget.terminal, offset);
+    if (uri == null) return;
+    if (!isAllowedHyperlinkScheme(uri)) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('不支持的链接协议: $uri')));
+      }
+      return;
+    }
+    try {
+      await launchUrl(Uri.parse(uri), mode: LaunchMode.externalApplication);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('无法打开链接: $uri')));
+      }
+    }
+  }
+
   void _onSelectionChanged() {
     final selection = widget.controller.selection;
     if (selection != null) {
@@ -330,6 +355,7 @@ class _TerminalViewWithSelectionState
               controller: widget.controller,
               autofocus: true,
               showSearchBar: true,
+              onTapUp: (details, offset) => _handleTapUp(offset),
               keyboardType: TextInputType.text,
               textStyle: TerminalStyle(
                 fontSize: widget.config.fontSize,

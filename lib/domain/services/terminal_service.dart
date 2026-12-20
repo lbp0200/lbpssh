@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:kterm/kterm.dart';
 import 'terminal_input_service.dart';
 import '../../data/models/terminal_config.dart';
+import 'shell_integration_parser.dart';
 import 'ssh_service.dart';
 
 /// 文件传输事件
@@ -132,10 +133,15 @@ class TerminalSession {
       }
     };
 
-    // 监听私有 OSC 序列（用于文件传输等）
+    // 监听私有 OSC 序列（用于文件传输、Shell 集成等）
     terminal.onPrivateOSC = (code, args) {
       if (code == '5113') {
         _handleFileTransfer(args);
+      } else if (code == '133') {
+        _handleShellIntegration(args);
+      } else if (code == '7') {
+        final path = parseWorkingDirectoryOsc7(args.join(';'));
+        if (path != null) _applyWorkingDirectory(path);
       }
     };
   }
@@ -181,6 +187,41 @@ class TerminalSession {
           FileTransferEvent(type: 'end', fileId: params['fid']),
         );
         break;
+    }
+  }
+
+  /// 最近一次 Shell 集成事件（OSC 133），供界面读取。
+  ShellIntegrationEvent? lastShellIntegrationEvent;
+
+  /// Shell 集成事件流。
+  final _shellIntegrationController =
+      StreamController<ShellIntegrationEvent>.broadcast();
+
+  /// Shell 集成事件（OSC 133）流：提示符/命令开始/结束与退出码。
+  Stream<ShellIntegrationEvent> get shellIntegrationStream =>
+      _shellIntegrationController.stream;
+
+  void _handleShellIntegration(List<String> args) {
+    final event = parseShellIntegration(args);
+    if (event == null) return;
+    lastShellIntegrationEvent = event;
+    if (!_shellIntegrationController.isClosed) {
+      _shellIntegrationController.add(event);
+    }
+    // OSC 133;D;...;cwd=/path：部分 shell 集成会把工作目录带在结束标记上
+    final cwd = parseCwdFromShellIntegration(args);
+    if (cwd != null) {
+      _applyWorkingDirectory(cwd);
+    }
+  }
+
+  /// 更新工作目录，本地终端同时刷新标签名。
+  void _applyWorkingDirectory(String path) {
+    if (path.isEmpty) return;
+    if (isLocal) {
+      setWorkingDirectoryAndUpdateName(path);
+    } else {
+      setWorkingDirectory(path);
     }
   }
 
@@ -361,6 +402,9 @@ class TerminalSession {
     _stateSubscription?.cancel();
     if (!_notificationController.isClosed) _notificationController.close();
     if (!_fileTransferController.isClosed) _fileTransferController.close();
+    if (!_shellIntegrationController.isClosed) {
+      _shellIntegrationController.close();
+    }
     inputService.dispose();
     controller.dispose();
   }
