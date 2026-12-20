@@ -1,9 +1,19 @@
+@Tags(['benchmark'])
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lbp_ssh/utils/color_utils.dart';
 
 void main() {
   group('Terminal Performance Benchmarks', () {
+    // Generous bounds: these only catch pathological regressions (e.g. an O(n²)
+    // cache). Tight wall-clock assertions are unreliable on shared CI runners,
+    // where a single GC pause can add tens of milliseconds.
+    const uncachedBudgetMs = 2000;
+    const cachedBudgetMs = 500;
+    const widgetBudgetMs = 2000;
+
     test('color parsing benchmark - uncached', () {
       final colors = [
         '#FF5733',
@@ -38,7 +48,7 @@ void main() {
       print(
         'Uncached: ${stopwatch.elapsedMilliseconds}ms for 8000 color parses',
       );
-      expect(stopwatch.elapsedMilliseconds, lessThan(500));
+      expect(stopwatch.elapsedMilliseconds, lessThan(uncachedBudgetMs));
     });
 
     test('color parsing benchmark - cached', () {
@@ -75,7 +85,7 @@ void main() {
       print(
         'Cached: ${stopwatch.elapsedMilliseconds}ms for 8000 color lookups',
       );
-      expect(stopwatch.elapsedMilliseconds, lessThan(50));
+      expect(stopwatch.elapsedMilliseconds, lessThan(cachedBudgetMs));
     });
 
     test('widget build benchmark', () {
@@ -105,7 +115,7 @@ void main() {
       print(
         'Widget build: ${stopwatch.elapsedMilliseconds}ms for 100 iterations',
       );
-      expect(stopwatch.elapsedMilliseconds, lessThan(500));
+      expect(stopwatch.elapsedMilliseconds, lessThan(widgetBudgetMs));
     });
   });
 }

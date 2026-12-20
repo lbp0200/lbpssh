@@ -68,7 +68,6 @@ dependencies:
 
   # TUI
   utopia_tui: ^2.0.0
-  file_drop: ^1.0.2
 
 dev_dependencies:
   flutter_test:

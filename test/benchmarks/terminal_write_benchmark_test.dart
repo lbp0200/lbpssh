@@ -1,3 +1,6 @@
+@Tags(['benchmark'])
+library;
+
 import 'dart:math';
 
 import 'package:kterm/kterm.dart';

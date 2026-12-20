@@ -1,0 +1,6 @@
+tags:
+  # Wall-clock performance benchmarks. Excluded in CI (`flutter test
+  # --exclude-tags benchmark`) because shared runners add GC noise; run locally
+  # with `flutter test --tags benchmark` when changing the hot paths.
+  benchmark:
+    skip: false
