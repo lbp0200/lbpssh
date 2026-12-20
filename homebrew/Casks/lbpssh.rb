@@ -1,6 +1,6 @@
 cask "lbpssh" do
-  version "v1.9.8"
-  sha256 "8de9f65a00e284ac44c333f2939b0f3d55187abb61575c9bc4d4c6421a6d4f6b"
+  version "v1.10.0"
+  sha256 "e27bd5d57f646abdec8262f7025dd6741432cbd56ae5b249f6c7d2cf879c4b9f"
 
   url "https://github.com/lbp0200/lbpssh/releases/download/#{version}/lbpSSH-macos-universal.zip"
   name "lbpSSH"
