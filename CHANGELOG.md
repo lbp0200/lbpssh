@@ -1,3 +1,5 @@
+- feat(tui): 解耦 Flutter 依赖，TUI 入口可在 Dart VM 运行 (b57b28a)
+- docs: update CHANGELOG (2294bac)
 - chore(deps): 合并 dependabot 升级 — dartssh2 4.5.0、sentry 10.9.0、flutter_riverpod 3.5.0、release-drafter v8 (51f1c65)
 - docs: update CHANGELOG (9ecd2f3)
 - chore(deps): bump release-drafter/release-drafter from 7 to 8 (#88) (97fd2e5)
