@@ -1,3 +1,5 @@
+- ci: Ubuntu job 收集行覆盖率并写入 job summary；文档同步 autoSync/TUI/超链接现状 (1d625f1)
+- docs: update CHANGELOG (e3b72a7)
 - feat(terminal): 接入 OSC 8 超链接点击与 OSC 133/OSC 7 Shell 集成 (912be02)
 - docs: update CHANGELOG (a7f8e19)
 - feat(sync): 实现自动同步后台定时器 (9903474)
