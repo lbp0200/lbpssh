@@ -1,3 +1,5 @@
+- feat(terminal): 接入 OSC 8 超链接点击与 OSC 133/OSC 7 Shell 集成 (912be02)
+- docs: update CHANGELOG (a7f8e19)
 - feat(sync): 实现自动同步后台定时器 (9903474)
 - docs: update CHANGELOG (478d1c1)
 - feat(tui): 解耦 Flutter 依赖，TUI 入口可在 Dart VM 运行 (b57b28a)
