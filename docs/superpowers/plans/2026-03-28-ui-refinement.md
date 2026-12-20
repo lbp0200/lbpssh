@@ -1,5 +1,7 @@
 # UI Refinement Implementation Plan
 
+> **实施状态**：✅ 已完成 — `LinearColors`/`LinearSpacing` 令牌在 `app_theme.dart` 中并已被各页面采用。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Refined Modern UI overhaul — deeper dark palette, consistent spacing system, component polish for cards/buttons/inputs/sidebar/tabs.

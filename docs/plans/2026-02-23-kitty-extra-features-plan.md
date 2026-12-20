@@ -32,7 +32,7 @@
 - [x] 通知进度更新
 - [x] 查询通知状态
 
-### 3. Graphics Protocol (OSC 71) - 图片显示
+### 3. Graphics Protocol (APC G) - 图片显示
 - [x] 加载图片 (从数据或路径)
 - [x] 图像删除 (单个和全部)
 - [x] 图像位置查询
@@ -103,7 +103,7 @@
 lib/domain/services/
 ├── kitty_file_transfer_service.dart         # 文件传输 (OSC 5113)
 ├── kitty_notification_service.dart          # 桌面通知 (OSC 99)
-├── kitty_graphics_service.dart              # 图像显示 (OSC 71)
+├── kitty_graphics_service.dart              # 图像显示 (APC G)
 ├── kitty_shell_integration_service.dart    # Shell 集成 (OSC 133)
 ├── kitty_extended_protocol_service.dart    # 其他协议
 ├── kitty_keyboard_service.dart             # 键盘协议 (新增)

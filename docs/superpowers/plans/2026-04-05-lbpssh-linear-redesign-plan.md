@@ -1,5 +1,7 @@
 # lbpSSH Linear Design System Implementation Plan
 
+> **实施状态**：✅ 已完成 — 全部 6 阶段落地。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Implement complete Linear design system for lbpSSH - a dark-mode-first SSH terminal manager with near-black backgrounds, indigo-violet accent, translucent surfaces, and semi-transparent borders.

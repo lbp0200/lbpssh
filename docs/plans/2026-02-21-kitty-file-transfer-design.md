@@ -54,8 +54,8 @@
 当远程不支持 Kitty 协议时：
 ```
 远程服务器不支持 Kitty 文件传输协议。
-请在远程服务器安装 Kitty 的 ki 工具：
-  curl -L https://sw.kovidgoyal.net/kitty/ki/releases/latest/kitty-installer.sh | sh baseinstaller.sh
+请在远程服务器安装 Kitty（其 kitten 工具提供 transfer 功能）：
+  见 https://sw.kovidgoyal.net/kitty/binary/ 下载独立二进制或安装 kitty
 
 或联系服务器管理员。
 ```

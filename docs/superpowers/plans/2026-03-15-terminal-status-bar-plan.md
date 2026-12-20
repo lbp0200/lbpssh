@@ -1,5 +1,7 @@
 # Terminal Status Bar Implementation Plan
 
+> **实施状态**：✅ 已完成 — `terminal_status_bar.dart` 与测试已落地，集成在 `terminal_view.dart`。
+
 > **For agentic workers:** REQUIRED: Use superpowers:subagent-driven-development (if subagents available) or superpowers:executing-plans to implement this plan. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Add a status bar below each terminal tab showing connection status, latency, duration, and server info. Show disconnect notification with reconnect button.

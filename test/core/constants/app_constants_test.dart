@@ -27,8 +27,8 @@ void main() {
       expect(AppConstants.appName, 'lbpSSH');
     });
 
-    test('appVersion matches pubspec 1.9.8', () {
-      expect(AppConstants.appVersion, '1.9.8');
+    test('appVersion matches pubspec 1.9.9', () {
+      expect(AppConstants.appVersion, '1.9.9');
     });
 
     test('importPrefix is 导入_', () {
