@@ -1,10 +1,12 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
-import 'package:path_provider/path_provider.dart';
+import 'dart:io';
+import 'dart:typed_data';
+
 import '../models/ssh_connection.dart';
 import '../../core/constants/app_constants.dart';
+import '../../utils/app_log.dart';
+import '../../utils/app_support_dir.dart';
 import '../../utils/encryption.dart';
 import '../../utils/sentry_service.dart';
 

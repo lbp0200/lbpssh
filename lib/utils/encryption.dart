@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart';
 import 'package:pointycastle/export.dart';
+
+import 'app_log.dart';
 
 class EncryptionUtil {
   static const _keyLength = 32;
